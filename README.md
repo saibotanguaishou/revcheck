@@ -146,6 +146,8 @@ python -m revcheck snapshot examples/projects/demo-base -o /tmp/base.json
 运行：
 ```bash
 python examples/run_cases.py
+# 一次性生成三个案例的完整报告（离线；去掉 --offline 并在 .env 配置模型后即为真实 AI 审阅）
+python examples/run_reviews.py --outdir reports/my-run --offline
 # 或对任一案例生成完整报告（见 4.1 / 4.2）
 ```
 
@@ -188,10 +190,12 @@ RevCheck/
 │  ├─ projects/      # 由 easyeda-eprj3-skill 辅助构建的 .eprj3 工程
 │  ├─ snapshots/     # 真实 CLI 导出的规范化快照
 │  ├─ reports/       # 离线报告样例（base→param / decap / rename）
-│  └─ run_cases.py   # 3 个案例的确定性验收脚本
+│  ├─ run_cases.py   # 3 个案例的确定性验收脚本
+│  └─ run_reviews.py # 3 个案例一键生成完整报告（离线或真实模型）
 ├─ docs/
 │  ├─ acceptance.md        # 立项目标 → 证据对照表
 │  ├─ design.md            # 设计说明与取舍
+│  ├─ demo-script.md       # 演示视频脚本与分镜
 │  └─ model-validation.md  # 真实模型运行记录（模型名/版本/命令/预期结果/实际输出）
 ├─ .env.example
 ├─ pyproject.toml    # 零运行时依赖；安装后提供 `revcheck` 命令
