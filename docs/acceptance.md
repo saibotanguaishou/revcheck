@@ -1,0 +1,46 @@
+# RevCheck 目标验收表
+
+> 本表把立项时的承诺逐项映射到可复现的证据。状态标记：✅ 已完成并有证据；🟡 部分完成/待真实环境补证；⬜ 尚未完成。每次里程碑更新本表；最终提交前应全部有结论。
+
+更新时间：2026-12-17（开发中，持续更新）
+
+| # | 立项目标 / 交付要求 | 可核验标准 | 状态 | 证据 / 复现方式 |
+|---|---|---|---|---|
+| 1 | 赛事期间新立项、选题真实 | 报名立项已提交并审核通过 | 🟡 | 报名文字见工作区草稿；**待主人本人在活动页面提交并告知审核结果** |
+| 2 | 实质接入嘉立创EDA（`lceda-pro` CLI / `.eprj3`） | 无头会话打开真实 `.eprj3`，调编辑器 API 导出网表/BOM/DRC；只读、不写回工程 | ✅ | `examples/snapshots/revcheck-*.json` 的 `backend` 为 `lceda-cli` + `4.1.60.198f38ab`；四个示例工程与离线报告由实时提取生成；`revcheck/lceda.py` 在临时副本上操作 |
+| 3 | 规范化快照正确 | 网表引脚→网络、BOM 字段、DRC 条目、内部 UUID 剔除、BOM 合并位号展开 | ✅ | `tests/test_snapshots.py`；`examples/snapshots/revcheck-base.json`（4 器件、3 网络、4 行 BOM） |
+| 4 | 确定性差异引擎 | 参数、封装、料号、器件增删、BOM 收录、引脚改接、网络合并/拆分、仅改名、DRC 新增/消除均被覆盖；BOM 行号变化不误报 | ✅ | `tests/test_diff.py`（11 项）；`examples/run_cases.py` 三个真实案例全部 PASS |
+| 5 | 三个可运行测试案例 | 案例 1 参数 330R→33R；案例 2 删去耦电容 C1；案例 3 仅改网络名；预期结果明确 | ✅（确定性层） / 🟡（AI 层） | `python examples/run_cases.py` 输出见 `docs/runs/`；离线报告在 `examples/reports/offline-param`、`offline-decap`、`offline-rename`；真实模型案例记录待补 |
+| 6 | AI 是核心能力且接入真实大模型（AI Agent 赛道必备） | 同一版本在至少一家厂商的真实模型上跑通并留存运行记录 | ⬜ | 已用本地 HTTP stub 验证请求/解析/重试/降级路径（`tests/test_llm.py`）；**缺少可用 API Key，真实厂商实测待完成** |
+| 7 | AI 结论可验证（每条 finding 有证据） | 缺证据/假编号/越界位号/空泛结论被拦截；规则下限不被 AI 压低；被拦截理由可见 | ✅（实现与单测） | `tests/test_grounding.py`、`tests/test_llm.py`；`revcheck/grounding.py`；报告第 4 节 |
+| 8 | 模型可切换、多厂商兼容性 | OpenAI 兼容接口可配置；记录实测通过的厂商/模型版本，未测不虚报 | 🟡 | 接口与配置已完成（`revcheck/llm.py`、`.env.example`）；实测记录在 `docs/model-validation.md`（待填） |
+| 9 | 异常与降级处理 | 缺 Key/网络/HTTP 错误/非法 JSON 时仍产出确定性报告并给出明确原因；缺文件/非法工程给出可读错误 | ✅ | `tests/test_llm.py`（401 不重试、503 重试一次、两次非法 JSON、降级函数）；`tests/test_report.py` 降级渲染；真实网络错误待实测 |
+| 10 | 开源交付：中文 README、安装/运行步骤 | 新用户能照 README 复现案例 | 🟡 | `README.md` 初稿完成；发 GitHub 前做一次干净目录复现 |
+| 11 | 开源交付：目标验收表 | 本文件 | ✅（持续更新） | `docs/acceptance.md` |
+| 12 | 开源交付：≥3 个可运行测试案例 | 仓库自带案例、命令与预期结果 | ✅ | `examples/run_cases.py`、`tests/`、README 第 6 节 |
+| 13 | GitHub 公开仓库与真实连续提交记录 | 赛事期间新建公开仓库；从启动起保留连续提交，不能截止前一次性上传 | ⬜ | 本地尚未初始化 Git 仓库；**需要主人的 GitHub 账号/授权**；之后按功能里程碑小步提交并推送 |
+| 14 | 项目演示视频 | 展示使用场景、真实输入/操作/可核验结果、条件变化/异常处理、完成情况与限制 | ⬜ | 待真实模型 + 录屏/脚本生成；视频简介/发布话题须带 `#嘉立创EDA AI生态热身赛` |
+| 15 | 真实工程回归 | 至少一个非玩具/较大真实 `.eprj3` 工程可被提取并审阅 | ⬜ | 已下载官方 AI 徽章工程（约 294 器件）用于后续真实回归；4.1.60 下其 `getNetlist` 实测挂起，新版导出 API 的验证待做 |
+| 16 | 最终提交前独立复核 | 从干净克隆按 README 重跑单测 + 3 案例 + 真实模型案例；核对仓库公开、README 话题、视频话题 | ⬜ | 截至本表更新日尚未到提交阶段 |
+
+## 已完成的可复现证据（截至 2026-12-17）
+
+| 检查 | 结果 | 位置 |
+|---|---|---|
+| 单元测试 | 50 项通过（0.5s 左右） | `python -m unittest discover -s tests -t . -v` |
+| 三个确定性案例 | 3/3 PASS | `python examples/run_cases.py` |
+| 实时 CLI 快照（四个示例工程） | 成功；每个约 15–17 秒（含 DRC） | `examples/snapshots/`；`examples/reports/offline-*/report.json` 中 `backend` |
+| 实时路径模式（base→param/decap/rename） | 成功；离线报告已生成 | `examples/reports/offline-param/`、`offline-decap/`、`offline-rename/` |
+| Git 模式（两 commit 测试仓库，工程目录跨版本改名） | 成功；事实正确（R1 Comment 330R→33R） | 工作区已验证；`git-demo2-review` 记录待复制进 `docs/runs/` |
+| 真实大模型 | 未运行（无 Key） | 待填 `docs/model-validation.md` |
+
+## 最终提交前必须补齐（Checklist）
+
+- [ ] 活动页提交报名立项并获批（本人操作；保留截图/审核结果）
+- [ ] 创建 GitHub 公开仓库，推送本地连续提交；确认赛事期间公开可访问
+- [ ] `.env` 不进仓库；确认 `git grep` 不包含任何 API Key
+- [ ] 至少一家真实模型端到端运行成功并落盘 JSON/Markdown/日志
+- [ ] 录制并发布演示视频（简介含统一话题），README 含统一话题
+- [ ] 从全新克隆按 README 重跑：单测、3 案例、真实模型案例
+- [ ] 核对 `docs/model-validation.md` 中每条“实测通过”都有对应运行记录
+- [ ] 2027-02-12 截止前提交（目标 2 月上旬完成，避免最后一天）

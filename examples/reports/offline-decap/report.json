@@ -1,0 +1,102 @@
+{
+  "tool": {
+    "name": "RevCheck",
+    "version": "0.1.0"
+  },
+  "created_at": "2026-12-17 12:16:14 +0800",
+  "mode": "offline",
+  "notes": "",
+  "base": {
+    "project": "revcheck-demo",
+    "ref": "",
+    "backend": {
+      "name": "lceda-cli",
+      "cli_version": "4.1.60.198f38ab",
+      "netlist_file": "revcheck-net.enet",
+      "bom_file": "revcheck-bom.csv",
+      "include_drc": true
+    },
+    "generated_at": "2026-12-17T04:15:57Z"
+  },
+  "head": {
+    "project": "revcheck-decap",
+    "ref": "",
+    "backend": {
+      "name": "lceda-cli",
+      "cli_version": "4.1.60.198f38ab",
+      "netlist_file": "revcheck-net.enet",
+      "bom_file": "revcheck-bom.csv",
+      "include_drc": true
+    },
+    "generated_at": "2026-12-17T04:16:14Z"
+  },
+  "rule_risk": "medium",
+  "overall_risk": "medium",
+  "counts": {
+    "facts": 1,
+    "high": 0,
+    "attention": 1,
+    "info": 0
+  },
+  "facts": [
+    {
+      "kind": "component_removed",
+      "severity_hint": "attention",
+      "subject": "C1",
+      "attribute": "",
+      "before": {
+        "pins": {
+          "1": "VCC",
+          "2": "GND"
+        },
+        "bom": {
+          "No.": "1",
+          "Quantity": "1",
+          "Comment": "100nF",
+          "Footprint": "C0603",
+          "Value": "",
+          "Manufacturer Part": "",
+          "Manufacturer": "",
+          "Supplier Part": "",
+          "Supplier": ""
+        }
+      },
+      "after": "",
+      "summary": "移除器件 C1（改版前为 100nF）",
+      "entities": [
+        "C1"
+      ],
+      "nets": [
+        "GND",
+        "VCC"
+      ],
+      "details": {
+        "pins": {
+          "1": "VCC",
+          "2": "GND"
+        },
+        "bom": {
+          "No.": "1",
+          "Quantity": "1",
+          "Comment": "100nF",
+          "Footprint": "C0603",
+          "Value": "",
+          "Manufacturer Part": "",
+          "Manufacturer": "",
+          "Supplier Part": "",
+          "Supplier": ""
+        }
+      },
+      "electrical": true,
+      "id": "E001"
+    }
+  ],
+  "ai": {
+    "status": "offline",
+    "overall_risk": "medium"
+  },
+  "snapshots": {
+    "base": "base-snapshot.json",
+    "head": "head-snapshot.json"
+  }
+}

@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "revcheck"
+version = "0.1.0"
+description = "RevCheck - evidence-grounded AI review for EasyEDA Pro (.eprj3) hardware revisions"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "RevCheck contributors" }]
+keywords = ["easyeda", "eprj3", "hardware", "review", "llm", "agent"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+dependencies = []
+
+[project.scripts]
+revcheck = "revcheck.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["revcheck*"]
+

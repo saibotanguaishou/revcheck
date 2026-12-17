@@ -1,0 +1,340 @@
+{
+  "name": "revcheck-decap",
+  "notes": [
+    "Original mini board authored for RevCheck revision-review test cases."
+  ],
+  "board": {
+    "width": 440,
+    "height": 340,
+    "layers": 2
+  },
+  "powers": {
+    "GND": "down"
+  },
+  "blocks": [
+    {
+      "title": "LED INDICATOR",
+      "parts": [
+        "J1",
+        "R1",
+        "D1"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "id": "J1",
+      "symbol": {
+        "name": "HDR_2P_PWR",
+        "designator": "J",
+        "pitch": 30,
+        "pins": [
+          "1:VCC",
+          "2:GND"
+        ]
+      },
+      "footprint": {
+        "name": "HDR_2P",
+        "designator": "J",
+        "pads": [
+          [
+            1,
+            -50,
+            0,
+            60,
+            60
+          ],
+          [
+            2,
+            50,
+            0,
+            60,
+            60
+          ]
+        ],
+        "outline": [
+          -90,
+          -50,
+          90,
+          50
+        ]
+      },
+      "name": "VCC_IN",
+      "value": "VCC_IN",
+      "pins": {
+        "1": "VCC",
+        "2": "GND"
+      }
+    },
+    {
+      "id": "R1",
+      "symbol": "RES",
+      "footprint": "R0603",
+      "name": "330R",
+      "value": "330R",
+      "pins": {
+        "1": "VCC",
+        "2": "LED_A"
+      }
+    },
+    {
+      "id": "D1",
+      "symbol": "LED",
+      "footprint": "LED0603",
+      "name": "RED LED",
+      "value": "RED",
+      "polarity": {
+        "1": "+",
+        "2": "-"
+      },
+      "pins": {
+        "1": "LED_A",
+        "2": "GND"
+      }
+    }
+  ],
+  "sch": {
+    "place": {
+      "J1": [
+        200,
+        300,
+        0
+      ],
+      "R1": [
+        500,
+        300,
+        0
+      ],
+      "D1": [
+        800,
+        300,
+        0
+      ]
+    },
+    "wires": [
+      {
+        "net": "VCC",
+        "points": [
+          [
+            180,
+            300
+          ],
+          [
+            180,
+            360
+          ],
+          [
+            340,
+            360
+          ]
+        ]
+      },
+      {
+        "net": "VCC",
+        "points": [
+          [
+            340,
+            360
+          ],
+          [
+            340,
+            300
+          ],
+          [
+            480,
+            300
+          ]
+        ]
+      },
+      {
+        "net": "LED_A",
+        "points": [
+          [
+            520,
+            300
+          ],
+          [
+            780,
+            300
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            220,
+            300
+          ],
+          [
+            220,
+            260
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "points": [
+          [
+            820,
+            300
+          ],
+          [
+            820,
+            260
+          ]
+        ]
+      }
+    ],
+    "flags": [
+      {
+        "net": "GND",
+        "at": [
+          220,
+          260
+        ],
+        "kind": "down"
+      },
+      {
+        "net": "GND",
+        "at": [
+          820,
+          260
+        ],
+        "kind": "down"
+      }
+    ]
+  },
+  "pcb": {
+    "place": {
+      "J1": [
+        100,
+        150,
+        0
+      ],
+      "R1": [
+        240,
+        150,
+        0
+      ],
+      "D1": [
+        350,
+        150,
+        0
+      ]
+    },
+    "tracks": [
+      {
+        "net": "VCC",
+        "layer": 1,
+        "width": 10,
+        "points": [
+          [
+            50,
+            150
+          ],
+          [
+            50,
+            220
+          ],
+          [
+            210.34,
+            220
+          ],
+          [
+            210.34,
+            150
+          ]
+        ]
+      },
+      {
+        "net": "LED_A",
+        "layer": 1,
+        "width": 10,
+        "points": [
+          [
+            269.66,
+            150
+          ],
+          [
+            269.66,
+            220
+          ],
+          [
+            381.1,
+            220
+          ],
+          [
+            381.1,
+            150
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10,
+        "points": [
+          [
+            150,
+            150
+          ],
+          [
+            150,
+            80
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "width": 10,
+        "points": [
+          [
+            150,
+            80
+          ],
+          [
+            318.9,
+            80
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 10,
+        "points": [
+          [
+            318.9,
+            80
+          ],
+          [
+            318.9,
+            150
+          ]
+        ]
+      }
+    ],
+    "vias": [
+      {
+        "net": "GND",
+        "at": [
+          150,
+          80
+        ],
+        "diameter": 26,
+        "drill": 12
+      },
+      {
+        "net": "GND",
+        "at": [
+          318.9,
+          80
+        ],
+        "diameter": 26,
+        "drill": 12
+      }
+    ]
+  }
+}

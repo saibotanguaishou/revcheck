@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+
+# local secrets and machine-specific paths
+.env
+.env.*
+!.env.example
+
+# runtime outputs (committed example reports live under examples/reports/)
+/reports/
+work/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
