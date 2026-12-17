@@ -19,6 +19,7 @@
 |---|---|---|---|---|---|---|---|
 | DeepSeek | 请求 `deepseek-chat`；响应 `model=deepseek-flash` | `https://api.deepseek.com/v1`（OpenAI 兼容 Chat Completions） | 1 参数变更 R1 330R→33R | ✅ 实测通过 | 识别 R1 阻值大幅减小 → LED 电流可能显著增大；提示核对额定电流/驱动能力并复测 | `ai.status=ok`；接受 findings 2 条、拦截 0 条；规则=中，AI=中，最终=中；模型还发现改版说明「降低亮度」与「减小阻值」方向相反；用量 1,539 tokens（prompt 922 / completion 617）。 | `docs/runs/deepseek-param/` |
 | DeepSeek | 同上 | 同上 | 2 移除去耦电容 C1（100nF，VCC–GND） | ✅ 实测通过 | 识别去耦/滤波电容被移除 → 供电去耦能力可能下降；建议确认其他去耦并复测纹波/瞬态 | `ai.status=ok`；接受 findings 1 条、拦截 0 条；规则=中，AI=中，最终=中；指出 C1 为电源去耦，提出是否有替代电容、负载瞬态、BOM/PCB 一致性检查；用量 1,554 tokens（prompt 1,098 / completion 456，cached 384）。 | `docs/runs/deepseek-decap/` |
+| DeepSeek | 同上 | 同上 | 实机录屏中的实时路径运行（`--base/--head`，真实 EDA CLI 提取两版本 + 真实 API；20:27 +0800） | ✅ 实测通过 | 实时运行端到端成功：最终风险中，识别“330R→33R 与降低亮度说明方向相反”，1 条 finding 引用 E001；随后仅重命名案例确认不调用模型 | `ai.status=ok`；规则=中，AI=中，最终=中；接受 1 条 / 拦截 0 条；用量 1,423 tokens（prompt 922 / completion 501，cached 768）；API 返回 `deepseek-flash`。 | `docs/runs/live-recording-param/`、`docs/runs/live-recording-rename/`；录屏说明 `docs/runs/live-recording.txt` |
 | —（确定性） | 不调用模型 | — | 3 仅重命名 LED_A→LED_DRIVE | ✅ 未调用且无误报 | 仅 `net_renamed`，无电气影响，最终风险=无 | `mode=deterministic`，`ai.status=skipped_info_only`，最终风险=`none`，facts=[`net_renamed`]，未发起网络请求。 | `docs/runs/deepseek-rename/` |
 
 状态取值：✅ 实测通过；❌ 实测失败（写明原因）；🟡 已调用但结果存在需人工处理的问题；⬜ 未测试。

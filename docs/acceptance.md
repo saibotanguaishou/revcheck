@@ -19,7 +19,7 @@
 | 11 | 开源交付：目标验收表 | 本文件 | ✅（持续更新） | `docs/acceptance.md` |
 | 12 | 开源交付：≥3 个可运行测试案例 | 仓库自带案例、命令与预期结果 | ✅ | `examples/run_cases.py`、`tests/`、README 第 6 节 |
 | 13 | GitHub 公开仓库与真实连续提交记录 | 赛事期间新建公开仓库；从启动起保留连续提交，不能截止前一次性上传 | ✅（持续提交中） | 公开仓库 <https://github.com/saibotanguaishou/revcheck>；`main` 已推送 5 个提交（`a1c8578` → `8152e6d`），`private=false`；验证记录见 `docs/runs/github-publish.txt`；后续里程碑继续推送 |
-| 14 | 项目演示视频 | 展示使用场景、真实输入/操作/可核验结果、条件变化/异常处理、完成情况与限制 | ✅ | 已发布：GitHub Release `v0.1.0-demo` <https://github.com/saibotanguaishou/revcheck/releases/tag/v0.1.0-demo>。MP4 约 56.2 MB、4:58、1080p/24fps、中文合成旁白；**根据真实运行记录制作的讲解演示，不是实时录屏**（已如实标注）。Release 简介与 README 均含 `#嘉立创EDA AI生态热身赛`；发布校验见 `docs/runs/video-publish.txt` |
+| 14 | 项目演示视频 | 展示使用场景、真实输入/操作/可核验结果、条件变化/异常处理、完成情况与限制 | ✅ | ① GitHub Release `v0.1.0-demo` <https://github.com/saibotanguaishou/revcheck/releases/tag/v0.1.0-demo>：`RevCheck_demo.mp4` 约 56.2 MB、4:58、1080p/24fps、中文合成旁白，是根据真实运行记录制作的讲解演示（非实时录屏，已如实标注）。② **补充实机录屏** `RevCheck_live_demo.mp4`（同一 Release 附加资产，约 1:17、1706x1066、20fps、无声终端实录）：真实桌面捕获，实时调用嘉立创EDA CLI 提取两个版本 + 真实 DeepSeek 审阅（最终中，1 finding/0 拦截，1,423 tokens，响应 deepseek-flash），随后演示仅重命名不误报。Release 简介与 README 均含 `#嘉立创EDA AI生态热身赛`；记录：`docs/runs/video-publish.txt`、`docs/runs/live-recording.txt` |
 | 15 | 真实工程回归 | 至少一个非玩具/较大真实 `.eprj3` 工程可被提取并审阅 | 🟡 | 官方 AI 徽章工程（294 器件、74 网络、294 行 BOM）已用最终 CLI 实测导出成功：无 DRC 17.7s、含 DRC 29.9s；发现 `Import Changes` 同步噪声并已从 DRC 差异中过滤（复现记录：`docs/runs/badge-snapshot.txt`）。真实两版本差异审阅尚未做 |
 | 16 | 最终提交前独立复核 | 从干净副本按 README 重跑单测 + 3 案例 + 真实模型案例；核对仓库公开、README 话题、视频话题 | ✅（提交前最终版本仍需再跑一次） | 从公开 GitHub API zipball 下载干净归档（main@`848018d`）后重跑：55 项测试 OK、3 案例 PASS、DeepSeek 真实审阅 exit 0（live，deepseek-flash，2 findings / 0 rejected，最终中）；记录见 `docs/runs/clean-archive-verify.txt`。远端 clone 经代理两次 TLS 中断，改用公开 zipball 成功 |
 
@@ -34,7 +34,8 @@
 | Git 模式（两 commit 测试仓库，工程目录跨版本改名） | 成功；事实正确（R1 Comment 330R→33R） | `docs/runs/git-mode-param/`（真实 CLI 提取、含 DRC、HEAD~1→HEAD） |
 | 真实大模型（DeepSeek） | 案例 1、2 成功（`status=ok`，模型响应 `deepseek-flash`，接受 2/1 条，拦截 0）；案例 3 未调用；缺 Key 降级退出码 2 | `docs/runs/deepseek-param/`、`deepseek-decap/`、`deepseek-rename/`、`degraded-no-key/`；记录见 `docs/model-validation.md` |
 | GitHub 公开仓库 | `saibotanguaishou/revcheck`，`private=false`，默认分支 `main`，从 `a1c8578` 起持续推送（最新以远程 main 为准） | <https://github.com/saibotanguaishou/revcheck>；`docs/runs/github-publish.txt` |
-| 演示视频（GitHub Release 资产） | `v0.1.0-demo` 已发布为公开 release；资产 `RevCheck_demo.mp4` 58,946,872 bytes，297.83s，含音视频轨；Release 简介含参赛话题 | <https://github.com/saibotanguaishou/revcheck/releases/tag/v0.1.0-demo>；`docs/runs/video-publish.txt` |
+| 演示视频（GitHub Release 资产） | `v0.1.0-demo` 已发布为公开 release；资产 `RevCheck_demo.mp4` 58,946,872 bytes，297.83s，含音视频轨；`RevCheck_live_demo.mp4` 2,015,695 bytes，76.5s，1706x1066 无声实机录屏；Release 简介含参赛话题 | <https://github.com/saibotanguaishou/revcheck/releases/tag/v0.1.0-demo>；`docs/runs/video-publish.txt`、`docs/runs/live-recording.txt` |
+| 实机录屏对应运行 | 2026-12-17 20:27 +0800：实时 EDA CLI（临时副本）+ 真实 DeepSeek；最终风险中，1 finding / 0 rejected，1,423 tokens，模型响应 `deepseek-flash`；仅重命名案例未调用模型 | `docs/runs/live-recording-param/`、`docs/runs/live-recording-rename/`、`docs/runs/live-recording.txt` |
 
 ## 最终提交前必须补齐（Checklist）
 

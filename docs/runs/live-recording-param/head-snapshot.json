@@ -1,0 +1,146 @@
+{
+  "schema": "revcheck.snapshot/v1",
+  "project": "revcheck-param",
+  "generated_at": "2026-12-17T12:27:24Z",
+  "backend": {
+    "name": "lceda-cli",
+    "cli_version": "4.1.60.198f38ab",
+    "netlist_file": "revcheck-net.enet",
+    "bom_file": "revcheck-bom.csv",
+    "include_drc": true
+  },
+  "netlist_version": "2.0.0",
+  "components": {
+    "C1": {
+      "ref": "C1",
+      "props": {
+        "Add into BOM": "yes",
+        "Convert to PCB": "yes",
+        "PCB Layer": "Default",
+        "Name": "100nF",
+        "Description": ""
+      },
+      "pins": {
+        "1": "VCC",
+        "2": "GND"
+      }
+    },
+    "D1": {
+      "ref": "D1",
+      "props": {
+        "Add into BOM": "yes",
+        "Convert to PCB": "yes",
+        "PCB Layer": "Default",
+        "Name": "RED LED",
+        "Description": ""
+      },
+      "pins": {
+        "1": "LED_A",
+        "2": "GND"
+      }
+    },
+    "J1": {
+      "ref": "J1",
+      "props": {
+        "Add into BOM": "yes",
+        "Convert to PCB": "yes",
+        "PCB Layer": "Default",
+        "Name": "VCC_IN",
+        "Description": ""
+      },
+      "pins": {
+        "1": "VCC",
+        "2": "GND"
+      }
+    },
+    "R1": {
+      "ref": "R1",
+      "props": {
+        "Add into BOM": "yes",
+        "Convert to PCB": "yes",
+        "PCB Layer": "Default",
+        "Name": "33R",
+        "Description": ""
+      },
+      "pins": {
+        "1": "VCC",
+        "2": "LED_A"
+      }
+    }
+  },
+  "nets": {
+    "GND": [
+      "C1.2",
+      "D1.2",
+      "J1.2"
+    ],
+    "LED_A": [
+      "D1.1",
+      "R1.2"
+    ],
+    "VCC": [
+      "C1.1",
+      "J1.1",
+      "R1.1"
+    ]
+  },
+  "bom": {
+    "C1": {
+      "No.": "1",
+      "Quantity": "1",
+      "Comment": "100nF",
+      "Footprint": "C0603",
+      "Value": "",
+      "Manufacturer Part": "",
+      "Manufacturer": "",
+      "Supplier Part": "",
+      "Supplier": ""
+    },
+    "D1": {
+      "No.": "2",
+      "Quantity": "1",
+      "Comment": "RED LED",
+      "Footprint": "LED0603",
+      "Value": "",
+      "Manufacturer Part": "",
+      "Manufacturer": "",
+      "Supplier Part": "",
+      "Supplier": ""
+    },
+    "J1": {
+      "No.": "3",
+      "Quantity": "1",
+      "Comment": "VCC_IN",
+      "Footprint": "HDR_2P",
+      "Value": "",
+      "Manufacturer Part": "",
+      "Manufacturer": "",
+      "Supplier Part": "",
+      "Supplier": ""
+    },
+    "R1": {
+      "No.": "4",
+      "Quantity": "1",
+      "Comment": "33R",
+      "Footprint": "R0603",
+      "Value": "",
+      "Manufacturer Part": "",
+      "Manufacturer": "",
+      "Supplier Part": "",
+      "Supplier": ""
+    }
+  },
+  "drc": {
+    "schematic": [],
+    "pcb": [
+      {
+        "source": "pcb",
+        "rule": "Import Changes",
+        "type": "Netlist Error",
+        "explanation": "PCB and schematic netlist does not match. You can click on the rule name \"Import Changes\" to view the difference.",
+        "obj1": "Schematic Netlist",
+        "obj2": "PCB Netlist"
+      }
+    ]
+  }
+}

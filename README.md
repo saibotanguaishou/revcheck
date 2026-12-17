@@ -4,7 +4,9 @@
 
 **开源仓库（GitHub，公开）**：<https://github.com/saibotanguaishou/revcheck>
 
-**演示视频（约 5 分钟，1080p，中文合成旁白）**：[GitHub Release v0.1.0-demo](https://github.com/saibotanguaishou/revcheck/releases/tag/v0.1.0-demo)（说明：视频是根据真实运行记录制作的讲解演示，不是实时录屏；视频简介含统一参赛话题）。
+**演示视频（约 5 分钟，1080p，中文合成旁白）**：[GitHub Release v0.1.0-demo](https://github.com/saibotanguaishou/revcheck/releases/tag/v0.1.0-demo)（说明：该视频是根据真实运行记录制作的讲解演示，不是实时录屏；视频简介含统一参赛话题）。
+
+**补充·实机录屏（约 1 分 17 秒，无声终端实录）**：[RevCheck_live_demo.mp4](https://github.com/saibotanguaishou/revcheck/releases/download/v0.1.0-demo/RevCheck_live_demo.mp4)。这是在真实 Windows 桌面上录制的终端操作：实时调用嘉立创EDA 4.1.60 CLI 无头提取两个版本，再调用真实 DeepSeek 审阅并打印刚落盘报告；记录见 [`docs/runs/live-recording.txt`](docs/runs/live-recording.txt)，报告在 `docs/runs/live-recording-param/`。
 
 参赛话题：`#嘉立创EDA AI生态热身赛`（嘉立创EDA AI驱动硬件开发工具生态热身赛 · AI Agent 赛道）
 
@@ -133,6 +135,7 @@ python -m revcheck snapshot examples/projects/demo-base -o /tmp/base.json
 | `REVCHECK_LLM_TEMPERATURE` | 默认 0.1 |
 | `REVCHECK_LLM_RESPONSE_FORMAT` | 可选 `json_object`（若厂商支持）；默认不发送，靠提示词 + 容错解析 + 一次修复重试 |
 | `REVCHECK_SNAPSHOT_ATTEMPTS` | 子进程快照提取失败后的总尝试次数，默认 2 |
+| `REVCHECK_EDA_FRESH_EACH` | 设为 `1` 时在基线/改版两次快照提取之间停止并重启 `lceda-pro` 服务（用于无头测试机/录屏的稳定性；会结束本机 `lceda-pro` 进程，桌面有未保存工程时不要使用） |
 | `REVCHECK_GIT_EXE` | `git` 不在 PATH 时可显式指定 |
 
 `.env` 从**当前工作目录**自动加载（已有环境变量不被覆盖）；也可用 `--env-file` 显式指定。
@@ -213,7 +216,7 @@ RevCheck/
 
 - **找不到 EDA CLI**：设置 `REVCHECK_LCEDA_EXE` 指向 `lceda-pro.exe` 的完整路径；CLI 内置于桌面客户端，网页版不可用。若安装了 EasyEDA Pro（海外版）则名为 `easyeda-pro.exe`。
 - **`lceda-pro doctor` 显示 `connected:false`**：尚无编辑器在运行是正常的；`review` 会自己打开无头会话。也可先手动打开一次专业版检查安装。
-- **`REQUEST_TIMEOUT` / 快照提取偶发超时**：在 4.1.60 的无头模式中，快速连续开关隐藏窗口偶尔会让编辑器桥无响应。RevCheck 对每个快照子进程自动重试一次（`REVCHECK_SNAPSHOT_ATTEMPTS`）；若仍失败，请关闭残留的无头 `lceda-pro` 进程/窗口后重跑。已实测：同一 Python 进程连续开关两个会话曾不稳定，因此 `review` 让**每个工程的提取在独立子进程**完成。
+- **`REQUEST_TIMEOUT` / 快照提取偶发超时**：在 4.1.60 的无头模式中，快速连续开关隐藏窗口偶尔会让编辑器桥无响应。RevCheck 对每个快照子进程自动重试一次（`REVCHECK_SNAPSHOT_ATTEMPTS`）；若仍失败，请关闭残留的无头 `lceda-pro` 进程/窗口后重跑。已实测：同一 Python 进程连续开关两个会话曾不稳定，因此 `review` 让**每个工程的提取在独立子进程**完成。在专用无头/录屏环境可设置 `REVCHECK_EDA_FRESH_EACH=1`，在两次提取之间重启编辑器服务（会结束所有 `lceda-pro` 进程，桌面有未保存工作时勿用）；实机录屏即采用此选项。
 - **Windows 下 `lceda-pro` 被当成 node 运行**：若宿主环境设置了 `ELECTRON_RUN_AS_NODE=1`，RevCheck 会在启动 CLI 时移除该变量。
 - **不要直接编辑打开中的 `.eprj3`**：编辑器与磁盘双向同步；RevCheck 只读快照，不写回工程。
 - **模型报 401 / 404 / JSON 不合法**：检查 `.env` 的 KEY、BASE_URL、MODEL；报告仍会生成确定性部分（退出码 2）。404 常见于 BASE_URL 少了或多了 `/v1`（以厂商文档为准）；JSON 格式问题会自动重试一次。
@@ -223,6 +226,7 @@ RevCheck/
 - 2026-12-17：完成真实 EDA CLI 提取、快照规范、确定性差异、接地校验、报告渲染、三个案例与离线报告、55 项单元测试；**DeepSeek 真实模型实测通过案例 1/2**（模型响应 `deepseek-flash`），案例 3 正确不调用模型；无 Key 降级（退出码 2）已完成真实 CLI 运行。
 - 2026-12-17：GitHub 公开仓库已创建并推送（<https://github.com/saibotanguaishou/revcheck>）；`main` 分支持续提交（起始提交 `a1c8578`，最新提交见远程仓库），与本地连续开发记录一致。
 - 2026-12-17：演示视频制作并发布为 GitHub Release 资产（v0.1.0-demo，MP4 约 56.2 MB，4:58，1080p/24fps，含中文合成旁白；根据真实运行记录制作的讲解演示，不是实时录屏；Release 简介含统一话题）。
+- 2026-12-17 晚：补充**真实实机录屏** `RevCheck_live_demo.mp4`（约 1:17，1706x1066，20fps，无声终端实录，GitHub Release 附加资产）。录屏中实时执行了真实嘉立创EDA CLI 提取 + 真实 DeepSeek 审阅（结果：最终风险中、接受 1 条/拦截 0 条、1,423 tokens、API 返回 `deepseek-flash`），并演示了仅重命名网络不误报。记录：`docs/runs/live-recording.txt`；报告：`docs/runs/live-recording-param/`、`live-recording-rename/`。
 - 2026-12-17：活动页「提交作品」已由主人完成提交（本人确认；具体页面信息/提交编号以主人处页面或截图为准）。报名早前已提交；后续关注官方审核/评审公示（2027-03-01 至 2027-03-08），期间保持 GitHub 仓库与视频公开可访问。可选后续：实时录屏版演示、更多模型厂商实测、多页/层次化工程回归。
 - 计划：2026-12 至 2027-01 争取多厂商实测（当前仅 DeepSeek 1 家实测通过，未测厂商不计入）、健壮性与边界案例；2027-02 初完成最终提交（截止 2027-02-12，不卡点）。
 

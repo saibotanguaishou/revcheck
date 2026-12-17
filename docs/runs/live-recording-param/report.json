@@ -1,0 +1,112 @@
+{
+  "tool": {
+    "name": "RevCheck",
+    "version": "0.1.0"
+  },
+  "created_at": "2026-12-17 20:27:26 +0800",
+  "mode": "live",
+  "notes": "为降低灯珠亮度，将限流电阻 R1 从 330R 调小到 33R",
+  "base": {
+    "project": "revcheck-demo",
+    "ref": "",
+    "backend": {
+      "name": "lceda-cli",
+      "cli_version": "4.1.60.198f38ab",
+      "netlist_file": "revcheck-net.enet",
+      "bom_file": "revcheck-bom.csv",
+      "include_drc": true
+    },
+    "generated_at": "2026-12-17T12:27:01Z"
+  },
+  "head": {
+    "project": "revcheck-param",
+    "ref": "",
+    "backend": {
+      "name": "lceda-cli",
+      "cli_version": "4.1.60.198f38ab",
+      "netlist_file": "revcheck-net.enet",
+      "bom_file": "revcheck-bom.csv",
+      "include_drc": true
+    },
+    "generated_at": "2026-12-17T12:27:24Z"
+  },
+  "rule_risk": "medium",
+  "overall_risk": "medium",
+  "counts": {
+    "facts": 1,
+    "high": 0,
+    "attention": 1,
+    "info": 0
+  },
+  "facts": [
+    {
+      "kind": "param_changed",
+      "severity_hint": "attention",
+      "subject": "R1",
+      "attribute": "Comment",
+      "before": "330R",
+      "after": "33R",
+      "summary": "R1 的 Comment 从「330R」变为「33R」",
+      "entities": [
+        "R1"
+      ],
+      "nets": [
+        "LED_A",
+        "VCC"
+      ],
+      "details": {},
+      "electrical": true,
+      "id": "E001"
+    }
+  ],
+  "ai": {
+    "status": "ok",
+    "provider": "deepseek",
+    "model_requested": "deepseek-chat",
+    "model": "deepseek-flash",
+    "base_url": "https://api.deepseek.com/v1",
+    "usage": {
+      "prompt_tokens": 922,
+      "completion_tokens": 501,
+      "total_tokens": 1423,
+      "prompt_tokens_details": {
+        "cached_tokens": 768
+      },
+      "prompt_cache_hit_tokens": 768,
+      "prompt_cache_miss_tokens": 154
+    },
+    "rule_risk": "medium",
+    "ai_overall_risk": "medium",
+    "overall_risk": "medium",
+    "summary": "本次改版仅有一处参数变更：限流电阻 R1 的 Comment 由 330R 改为 33R，阻值减小为原来的约十分之一。按常见工程常识，若 R1 为 LED 串联限流电阻，阻值减小通常会使回路电流增大、灯珠更亮，与改版说明中“降低灯珠亮度”的目标方向相反，需重点确认。",
+    "findings": [
+      {
+        "title": "R1 阻值由 330R 改为 33R，与“降低亮度”的改版意图方向可能相反",
+        "severity": "medium",
+        "evidence_ids": [
+          "E001"
+        ],
+        "impact": "R1 连接在 VCC 与 LED_A 之间，若其作为 LED 串联限流电阻，阻值减小为约十分之一可能使 LED 电流显著增大、亮度升高而非降低，并可能超出灯珠额定电流或增加 R1 功耗；需人工确认实际电路拓扑与目标亮度。",
+        "action": "核对原理图中 R1 与 LED 的连接关系及灯珠额定电流，确认 33R 是否为预期值；若目标确为降低亮度，应评估恢复或增大阻值，并复测 LED 电流与 R1 功耗。",
+        "basis": "inference"
+      }
+    ],
+    "rejected": [],
+    "open_questions": [
+      "改版说明称“为降低灯珠亮度”而将 R1 从 330R 调小到 33R，是否与预期方向相反，或实际意图是提高亮度？",
+      "R1 是否确为 LED 的串联限流电阻，LED_A 网络上的灯珠额定电流与供电电压 VCC 是多少？",
+      "33R 阻值下 R1 的功耗与灯珠电流是否在器件规格范围内？"
+    ],
+    "regression_checks": [
+      "上电后测量 LED_A 支路电流，确认不超过灯珠额定值",
+      "测量 R1 两端压降并核算其功耗是否在封装额定范围内",
+      "确认 LED 实际亮度是否符合改版目标",
+      "核对 BOM 中 R1 的阻值标注与原理图 Comment 一致"
+    ],
+    "warnings": []
+  },
+  "snapshots": {
+    "base": "base-snapshot.json",
+    "head": "head-snapshot.json"
+  }
+}

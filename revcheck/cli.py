@@ -36,6 +36,34 @@ def _safe_slug(text: str) -> str:
     return slug[:48] or "project"
 
 
+def _snapshot_brief(snap: dict) -> str:
+    drc = snap.get("drc") or {}
+    return (f"器件 {len(snap.get('components', {}))} / 网络 {len(snap.get('nets', {}))} / "
+            f"BOM {len(snap.get('bom', {}))} 行 / DRC 原理图 {len(drc.get('schematic', []))} · PCB {len(drc.get('pcb', []))}")
+
+
+def _reset_headless_editor(exe: str) -> None:
+    """Opt-in recovery for flaky headless runs: stop the editor service between snapshots.
+
+    Only called when REVCHECK_EDA_FRESH_EACH=1; this terminates lceda-pro processes on
+    this machine, so it is intended for dedicated/headless test machines, never for a
+    desktop where someone has unsaved editor work open.
+    """
+    env = dict(os.environ)
+    env.pop("ELECTRON_RUN_AS_NODE", None)
+    try:
+        subprocess.run([exe, "stop"], env=env, capture_output=True, timeout=12)
+    except Exception:
+        pass
+    time.sleep(0.8)
+    if sys.platform == "win32":
+        try:
+            subprocess.run(["taskkill", "/IM", Path(exe).name, "/F"], capture_output=True, timeout=15)
+        except Exception:
+            pass
+    time.sleep(1.6)
+
+
 def _add_common(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--env-file", default=None, help="从指定 .env 文件读取配置（不覆盖已有环境变量）")
     parser.add_argument("--no-drc", action="store_true", help="不提取原理图/PCB DRC（更快，但报告中 DRC 为未提取）")
@@ -149,6 +177,7 @@ def cmd_review(args) -> int:
         try:
             if path_mode:
                 base_input, head_input = args.base, args.head
+                base_label, head_label = args.base, args.head
             else:
                 repo = str(Path(args.repo).expanduser().resolve())
                 if args.project:
@@ -163,9 +192,19 @@ def cmd_review(args) -> int:
                 _, p_h = archive_project(repo, args.head_rev, proj_h, dest_root=str(root_h))
                 base_input, head_input = p_b, p_h
                 base_ref, head_ref = args.base_rev, args.head_rev
+                base_label, head_label = f"{args.base_rev}:{proj_b}", f"{args.head_rev}:{proj_h}"
 
+            fresh_each = os.environ.get("REVCHECK_EDA_FRESH_EACH", "").strip().lower() in ("1", "true", "yes")
+            if fresh_each:
+                _reset_headless_editor(exe)
+            print(f"→ [1/2] 用 lceda-pro 无头提取基线快照：{base_label} …", flush=True)
             base_snap = _snapshot_in_subprocess(base_input, args.env_file, not args.no_drc, str(snap_tmp), "base")
+            print(f"  ✓ 基线快照：{_snapshot_brief(base_snap)}", flush=True)
+            if fresh_each:
+                _reset_headless_editor(exe)
+            print(f"→ [2/2] 用 lceda-pro 无头提取改版快照：{head_label} …", flush=True)
             head_snap = _snapshot_in_subprocess(head_input, args.env_file, not args.no_drc, str(snap_tmp), "head")
+            print(f"  ✓ 改版快照：{_snapshot_brief(head_snap)}", flush=True)
         finally:
             for r in temp_roots:
                 shutil.rmtree(r, ignore_errors=True)
@@ -184,6 +223,7 @@ def cmd_review(args) -> int:
     else:
         try:
             cfg = config_from_env()
+            print(f"→ 已得出 {len(facts)} 条确定性事实；调用大模型 {cfg.provider} / {cfg.model} 审阅 …", flush=True)
             ai = run_ai_review(cfg, base_snap, head_snap, facts, notes)
             mode = "live"
         except (LLMConfigError, LLMError) as e:

@@ -1,0 +1,51 @@
+# Real live screen recording — RevCheck live demo
+
+Recorded: 2026-12-17 20:26–20:28 (Asia/Shanghai) on the owner's Windows desktop
+Artifact : GitHub Release v0.1.0-demo asset `RevCheck_live_demo.mp4`
+  Release page : https://github.com/saibotanguaishou/revcheck/releases/tag/v0.1.0-demo
+  Direct asset : https://github.com/saibotanguaishou/revcheck/releases/download/v0.1.0-demo/RevCheck_live_demo.mp4
+  Local copy   : work/live_recording/RevCheck_live_demo.mp4 (workspace, not committed)
+  Size         : 2,015,695 bytes (~1.92 MB)
+  SHA-256      : 1434a972bcb3e63babefe7cb169bb35c39db67c94322654af3c1153bceba2f0e
+  Format       : MP4 H.264, 1706x1066, 20 fps, duration 00:01:16.50, no audio (silent terminal recording)
+  Source       : full-desktop capture via ffmpeg gdigrab of a real classic Windows console window
+                 running work/live_demo/demo_live.ps1 (PowerShell). Raw capture: work/live_recording/live_raw.mp4
+                 (82.75 s), trimmed from 4.2 s (skip blank startup) for 76.5 s.
+
+What the recording shows (real execution, no pre-recorded output):
+1. `python -m revcheck --version` -> RevCheck 0.1.0.
+2. The actual command:
+   python -m revcheck review --base examples/projects/demo-base --head examples/projects/demo-param \
+     --notes "为降低灯珠亮度，将限流电阻 R1 从 330R 调小到 33R" --out docs/runs/live-recording-param
+   - first a fresh JLCEDA Pro 4.1.60 headless extraction of demo-base: 4 components / 3 nets / 4 BOM rows / DRC sch 0 · PCB 1
+   - then fresh editor restart + headless extraction of demo-param: 4 components / 3 nets / 4 BOM rows / DRC sch 0 · PCB 1
+   - then a real DeepSeek API call (requested model deepseek-chat; response model deepseek-flash)
+   - summary: final risk 中 (medium); deterministic fact 1; AI accepted 1 / rejected 0; 1,423 tokens
+   - report files written: docs/runs/live-recording-param/{report.md,report.json,base-snapshot.json,head-snapshot.json}
+3. The script reads the freshly written report.json and prints its actual fields (final risk, model, fact E001,
+   finding title/evidence/impact/action). The recording ends on this screen; note that the terminal viewport
+   update lagged after this point on the test machine, so later "done" lines are not visible in the final frame.
+   The actual report and the script's events.log confirm the run completed with exit code 0.
+4. The script then ran the rename-only case in saved-snapshot mode (snapshots previously exported by the real CLI):
+   `python -m revcheck review --base-snapshot examples/snapshots/revcheck-base.json \
+      --head-snapshot examples/snapshots/revcheck-rename.json --out docs/runs/live-recording-rename`
+   -> final risk 无; AI status skipped_info_only (not called). This part is mostly below the final visible viewport;
+   its real output is in docs/runs/live-recording-rename/.
+
+Recorded run result (docs/runs/live-recording-param/report.json):
+  created_at=2026-12-17 20:27:26 +0800, mode=live, backend=lceda-cli 4.1.60.198f38ab include_drc=true
+  ai.status=ok, provider=deepseek, model_requested=deepseek-chat, model=deepseek-flash,
+  rule_risk=medium, ai_overall_risk=medium, overall_risk=medium, findings=1, rejected=0,
+  usage={prompt_tokens:922, completion_tokens:501, total_tokens:1423, prompt_cache_hit_tokens:768}
+  finding[0]: severity=medium, evidence_ids=[E001], title="R1 阻值由 330R 改为 33R，与“降低亮度”的改版意图方向可能相反"
+
+Reliability note:
+- Headless JLCEDA 4.1.60 sometimes hangs on a second extraction on the same running service (we observed
+  REQUEST_TIMEOUT in one recording attempt). For this recording, RevCheck was run with
+  REVCHECK_EDA_FRESH_EACH=1, an opt-in mode that stops and restarts the lceda-pro service between the base and
+  head snapshot extractions. This option terminates lceda-pro processes and is intended only for dedicated
+  headless/CI machines, never for a desktop with unsaved editor work.
+- Earlier failed attempts were discarded; the published MP4 is from the successful run with exit code 0.
+- This file and the recording were produced after the initial competition work submission; they are supplementary
+  evidence addressing the "real runtime" and "no pre-recorded results" review points. The original submission's
+  narrated-slide video remains available as RevCheck_demo.mp4.
