@@ -1,0 +1,33 @@
+﻿# Real-project snapshot regression (2026-12-17, Asia/Shanghai)
+
+Source project: official EasyEDA AI badge reference project (external, not vendored in this repo)
+  easyeda/using-easyeda-cli-to-design-pcb-with-ai :: board/rev3-4layer/prompt-badge-4layer.eprj3
+  License/ownership: official example repository; used only as an external real-world regression fixture.
+
+Tool: RevCheck working tree @ local commit 5b069d0 + DRC sync-noise filter (see git log), JLCEDA Pro 4.1.60.198f38ab, bundled Python 3.12.14, Windows.
+
+Command (run from RevCheck/):
+  python -m revcheck snapshot ..\work\badge\prompt-badge-4layer.eprj3 -o ..\work\badge-snap.json --no-drc
+Result (elapsed 17.7 s):
+  RevCheck 快照已生成
+  工程：prompt-badge-4layer；器件 294 个；网络 74 个；BOM 294 行
+  DRC：原理图 0 条；PCB 0 条 (DRC not extracted in this run)
+
+Command (run from RevCheck/):
+  python -m revcheck snapshot ..\work\badge\prompt-badge-4layer.eprj3 -o ..\work\badge-snap-drc.json
+Result (elapsed 29.9 s):
+  RevCheck 快照已生成
+  工程：prompt-badge-4layer；器件 294 个；网络 74 个；BOM 294 行
+  DRC：原理图 0 条；PCB 1 条
+
+Observed PCB DRC item:
+  rule=Import Changes, type=Netlist Error,
+  explanation="PCB and schematic netlist does not match. You can click on the rule name \"Import Changes\" to view the difference.",
+  obj1=Schematic Netlist, obj2=PCB Netlist
+=> Headless copy editor sync-state artefact; not treated as a design-rule regression by RevCheck (filtered in diff.py).
+
+Snapshot content sanity checks (from badge-snap-drc.json, not committed: official project data):
+  components=294, nets=74, bom rows=294
+  U1 BOM: Comment=CH32V203C8T6, Footprint=LQFP-48_L7.0-W7.0-P0.50-LS9.0-BL, Manufacturer Part=CH32V203C8T6, Manufacturer=WCH(南京沁恒), Supplier Part=C3001172, Supplier=LCSC
+  largest nets: GND (41 pins), 3V3 (19), LROW0/1/2 (17 each)
+  sample refs: C1 {1:5V,2:GND}, C10 {1:3V3,2:GND}

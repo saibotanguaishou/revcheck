@@ -211,11 +211,19 @@ def diff_snapshots(base: dict, head: dict) -> list[dict]:
 
     # --- DRC regressions -------------------------------------------------------
     for scope, label in (("schematic", "原理图"), ("pcb", "PCB")):
+        def meaningful(items):
+            # "Import Changes / Netlist Error" describes the editor's schematic↔PCB sync
+            # state, not a design-rule violation. In headless copies it is commonly
+            # present on otherwise DRC-clean projects, so it must not create false
+            # regressions between two snapshots.
+            return [it for it in (items or []) or []
+                    if not (_s(it.get("rule")) == "Import Changes" and _s(it.get("type")) == "Netlist Error")]
+
         def sig(it: dict):
             return (_s(it.get("rule")), _s(it.get("type")), _s(it.get("explanation")),
                     _s(it.get("obj1")), _s(it.get("obj2")))
-        b_items = Counter(sig(it) for it in (base.get("drc", {}) or {}).get(scope, []) or [])
-        h_items = Counter(sig(it) for it in (head.get("drc", {}) or {}).get(scope, []) or [])
+        b_items = Counter(sig(it) for it in meaningful((base.get("drc", {}) or {}).get(scope, [])))
+        h_items = Counter(sig(it) for it in meaningful((head.get("drc", {}) or {}).get(scope, [])))
         for sg, extra in sorted((h_items - b_items).items()):
             rule, etype, expl, o1, o2 = sg
             title = rule or etype or "未命名规则"

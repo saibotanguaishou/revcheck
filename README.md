@@ -48,7 +48,7 @@ RevCheck 是提审前的「独立审阅人」：
 - **AI 审阅**：OpenAI 兼容 Chat Completions（可切换 DeepSeek / 通义千问 / 智谱 / Moonshot / SiliconFlow / 本地 Ollama 等，只需换 `.env` 的 BASE_URL/MODEL/KEY）；支持一次 JSON 修复重试；模型不可用时自动降级为确定性报告（退出码 2 并给出原因）。
 - **接地校验**：`evidence_ids` 必须真实存在；finding 中出现的位号必须属于所引证据涉及的位号；被拦截的结论与原因保留在报告中；最终风险 = `max(规则下限, 有效 AI 结论)`，未被证据支持的 AI「高风险」标题不会抬高最终等级。
 - **报告**：中文 Markdown（结论摘要 / 确定性事实表 / AI 意见 / 拦截记录 / 人工确认问题 / 回归清单 / 范围与限制）+ JSON（含快照与证据细节）。
-- **测试与案例**：3 个可运行对比案例 + 50 项单元测试（差异、接地、LLM 解析/重试/HTTP、快照、报告、示例）；测试不需要联网、不需要 EDA。
+- **测试与案例**：3 个可运行对比案例 + 55 项单元测试（差异、接地、LLM 解析/重试/HTTP、快照、报告、示例、CLI 离线路径）；测试不需要联网、不需要 EDA。
 
 ## 4. 快速开始
 
@@ -57,7 +57,7 @@ RevCheck 是提审前的「独立审阅人」：
 ```bash
 # 在 RevCheck 仓库根目录
 python examples/run_cases.py                      # 3 个确定性案例，几毫秒
-python -m unittest discover -s tests -t . -v      # 50 项单元测试
+python -m unittest discover -s tests -t . -v      # 55 项单元测试
 ```
 
 ### 4.1 离线看一个完整报告（无需 EDA、无需 API Key）
@@ -166,6 +166,7 @@ python examples/run_cases.py
 - **AI findings 拦截规则**：必须含至少一个真实 `evidence_ids`；finding 文本中出现的项目位号必须属于所引证据的 `entities`（DRC 类证据允许其说明文字中实际出现的位号）；无证据、假编号、越界位号、缺影响/动作的 finding 会被剔除并写入报告第 4 节。
 - **局限**：接地校验是结构化/实体级校验，不是语义蕴含证明；AI 的推断性判断仍可能出错，需工程师确认。报告已固定声明「不替代 DRC、仿真与人工签核」。
 - **审阅范围**：网表（器件、引脚→网络）、默认 BOM 模板的关键属性、以及启用了 DRC 提取时的原理图/PCB DRC 结果。**不包含**走线、布局坐标、铺铜、层叠/阻抗、载流、热、EMI、可靠性、完整 DFM；PCB 仅通过 DRC 间接反映。若工程只有原理图、没有 PCB，会给出告警并跳过 PCB DRC。
+- **DRC 同步噪声**：`Import Changes / Netlist Error` 反映编辑器里原理图↔PCB 的同步状态，不是设计规则错误；无头副本中它可能出现在本来干净的真实工程上，因此 DRC 对比会忽略该条目，只比较真正的 DRC 违规新增/消除。
 - **快照提取范围**：使用项目的第一张原理图页拉取内容；BOM 按工程师的默认 BOM 模板导出（当前测试模板含 Comment / Value / Footprint / Manufacturer Part / Manufacturer / Supplier Part / Supplier）；没有强制过滤未贴装（DNP）语义，具体以“Add into BOM”属性和 BOM 收录为准。
 
 ## 8. 目录结构
@@ -181,7 +182,7 @@ RevCheck/
 │  ├─ report.py      # Markdown + JSON
 │  ├─ gitutil.py     # git archive 取版本
 │  ├─ env.py / cli.py
-├─ tests/            # 50 项单元测试
+├─ tests/            # 55 项单元测试
 ├─ examples/
 │  ├─ designs/       # 原创小板设计 JSON（base / param / decap / rename）
 │  ├─ projects/      # 由 easyeda-eprj3-skill 辅助构建的 .eprj3 工程
@@ -208,7 +209,7 @@ RevCheck/
 
 ## 10. 开发状态与计划
 
-- 2026-12-17：完成真实 EDA CLI 提取、快照规范、确定性差异、接地校验、报告渲染、三个案例与离线报告、50 项单元测试。
+- 2026-12-17：完成真实 EDA CLI 提取、快照规范、确定性差异、接地校验、报告渲染、三个案例与离线报告、55 项单元测试。
 - 进行中：真实大模型实测（至少一家，争取多家兼容性记录）、README/验收表完善、GitHub 公开仓库与连续提交、演示视频。
 - 计划：2027-01 完成真实模型与多厂商验证、健壮性/边界案例；2027-02 初完成演示视频与最终提交（截止 2027-02-12，不卡点）。
 

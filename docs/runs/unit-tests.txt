@@ -1,17 +1,27 @@
 ﻿# RevCheck verification log
-Generated: 2026-12-17 12:32:26 +08:00
+Generated: 2026-12-17 12:34:39 +08:00
 
 ## python -m unittest discover -s tests -t . -v
-python.exe : test_drc_new_error_is_high_and_resolved_is_info (tests.test_diff.DiffTests.test_drc_new_error_is_high_and_
-resolved_is_info) ... ok
-所在位置 行:14 字符: 13
+python.exe : test_incomplete_snapshot_pair_is_rejected (tests.test_cli.CliTests.test_incomplete_snapshot_pair_is_reject
+ed) ... ok
+所在位置 行:4 字符: 13
 + $unittest = & $py -X utf8 -m unittest discover -s tests -t . -v 2>&1  ...
 +             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (test_drc_new_er...is_info) ... ok:String) [], RemoteException
+    + CategoryInfo          : NotSpecified: (test_incomplete...ejected) ... ok:String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
  
+test_missing_snapshot_file_gives_friendly_error (tests.test_cli.CliTests.test_missing_snapshot_file_gives_friendly_erro
+r) ... ok
+test_mixing_modes_is_rejected_before_touching_eda (tests.test_cli.CliTests.test_mixing_modes_is_rejected_before_touchin
+g_eda) ... ok
+test_offline_review_from_snapshots_writes_reports (tests.test_cli.CliTests.test_offline_review_from_snapshots_writes_re
+ports) ... ok
+test_drc_new_error_is_high_and_resolved_is_info (tests.test_diff.DiffTests.test_drc_new_error_is_high_and_resolved_is_i
+nfo) ... ok
 test_footprint_part_and_attribute_changes (tests.test_diff.DiffTests.test_footprint_part_and_attribute_changes) ... ok
 test_identical_snapshots_have_no_facts (tests.test_diff.DiffTests.test_identical_snapshots_have_no_facts) ... ok
+test_import_changes_sync_noise_is_not_treated_as_drc_regression (tests.test_diff.DiffTests.test_import_changes_sync_noi
+se_is_not_treated_as_drc_regression) ... ok
 test_net_split_detected (tests.test_diff.DiffTests.test_net_split_detected) ... ok
 test_parameter_change_single_fact (tests.test_diff.DiffTests.test_parameter_change_single_fact) ... ok
 test_pin_rewire_causing_net_merge_is_high (tests.test_diff.DiffTests.test_pin_rewire_causing_net_merge_is_high) ... ok
@@ -88,7 +98,7 @@ test_snapshot_from_extraction_preserves_warnings (tests.test_snapshots.SnapshotT
 erves_warnings) ... ok
 
 ----------------------------------------------------------------------
-Ran 50 tests in 0.540s
+Ran 55 tests in 0.581s
 
 OK
 

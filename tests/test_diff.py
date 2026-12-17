@@ -134,6 +134,15 @@ class DiffTests(unittest.TestCase):
         self.assertEqual((old["severity_hint"], old["details"]["rule"]), ("info", "Old Rule"))
         self.assertEqual(rule_risk_floor(facts), "high")
 
+    def test_import_changes_sync_noise_is_not_treated_as_drc_regression(self):
+        sync_item = {"source": "pcb", "rule": "Import Changes", "type": "Netlist Error",
+                     "explanation": "PCB and schematic netlist does not match.", "obj1": "Schematic Netlist", "obj2": "PCB Netlist"}
+        base = base_board()
+        head = base_board()
+        base["drc"]["pcb"] = [sync_item]
+        self.assertEqual(diff_snapshots(base, head), [])
+        self.assertEqual(diff_snapshots(head, base), [])
+
     def test_screen_for_llm_keeps_high_facts_first(self):
         base = base_board()
         head = copy.deepcopy(base)
