@@ -226,7 +226,7 @@ RevCheck/
 - 2026-12-17：完成真实 EDA CLI 提取、快照规范、确定性差异、接地校验、报告渲染、三个案例与离线报告、55 项单元测试；**DeepSeek 真实模型实测通过案例 1/2**（模型响应 `deepseek-flash`），案例 3 正确不调用模型；无 Key 降级（退出码 2）已完成真实 CLI 运行。
 - 2026-12-17：GitHub 公开仓库已创建并推送（<https://github.com/saibotanguaishou/revcheck>）；`main` 分支持续提交（起始提交 `a1c8578`，最新提交见远程仓库），与本地连续开发记录一致。
 - 2026-12-17：演示视频制作并发布为 GitHub Release 资产（v0.1.0-demo，MP4 约 56.2 MB，4:58，1080p/24fps，含中文合成旁白；根据真实运行记录制作的讲解演示，不是实时录屏；Release 简介含统一话题）。
-- 2026-12-17 晚：补充**真实实机录屏** `RevCheck_live_demo.mp4`（约 1:17，1706x1066，20fps，无声终端实录，GitHub Release 附加资产）。录屏中实时执行了真实嘉立创EDA CLI 提取 + 真实 DeepSeek 审阅（结果：最终风险中、接受 1 条/拦截 0 条、1,423 tokens、API 返回 `deepseek-flash`），并演示了仅重命名网络不误报。记录：`docs/runs/live-recording.txt`；报告：`docs/runs/live-recording-param/`、`live-recording-rename/`。
+- 2026-12-17 晚：补充**真实实机录屏** `RevCheck_live_demo.mp4`（约 1:17，1706x1066，20fps，无声终端实录，GitHub Release 附加资产）。录屏中实时执行了真实嘉立创EDA CLI 提取 + 真实 DeepSeek 审阅（结果：最终风险中、接受 1 条/拦截 0 条、1,423 tokens、API 返回 `deepseek-flash`），；脚本随后执行了仅重命名网络（已保存快照）案例并落盘（录屏末屏未显示该段完整结果，详见 `docs/runs/live-recording.txt`）。记录：`docs/runs/live-recording.txt`；报告：`docs/runs/live-recording-param/`、`live-recording-rename/`。
 - 2026-12-17：活动页「提交作品」已由主人完成提交（本人确认；具体页面信息/提交编号以主人处页面或截图为准）。报名早前已提交；后续关注官方审核/评审公示（2027-03-01 至 2027-03-08），期间保持 GitHub 仓库与视频公开可访问。可选后续：实时录屏版演示、更多模型厂商实测、多页/层次化工程回归。
 - 计划：2026-12 至 2027-01 争取多厂商实测（当前仅 DeepSeek 1 家实测通过，未测厂商不计入）、健壮性与边界案例；2027-02 初完成最终提交（截止 2027-02-12，不卡点）。
 
