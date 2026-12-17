@@ -202,6 +202,7 @@ RevCheck/
 │  ├─ acceptance.md        # 立项目标 → 证据对照表
 │  ├─ design.md            # 设计说明与取舍
 │  ├─ demo-script.md       # 演示视频脚本与分镜
+│  ├─ submission.md        # 赛事提交材料（项目简介/完成情况/链接）与最终提交步骤
 │  └─ model-validation.md  # 真实模型运行记录（模型名/版本/命令/预期结果/实际输出）
 ├─ .env.example
 ├─ pyproject.toml    # 零运行时依赖；安装后提供 `revcheck` 命令
