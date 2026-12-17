@@ -21,7 +21,7 @@
 | 13 | GitHub 公开仓库与真实连续提交记录 | 赛事期间新建公开仓库；从启动起保留连续提交，不能截止前一次性上传 | ✅（持续提交中） | 公开仓库 <https://github.com/saibotanguaishou/revcheck>；`main` 已推送 5 个提交（`a1c8578` → `8152e6d`），`private=false`；验证记录见 `docs/runs/github-publish.txt`；后续里程碑继续推送 |
 | 14 | 项目演示视频 | 展示使用场景、真实输入/操作/可核验结果、条件变化/异常处理、完成情况与限制 | ✅ | 已发布：GitHub Release `v0.1.0-demo` <https://github.com/saibotanguaishou/revcheck/releases/tag/v0.1.0-demo>。MP4 约 56.2 MB、4:58、1080p/24fps、中文合成旁白；**根据真实运行记录制作的讲解演示，不是实时录屏**（已如实标注）。Release 简介与 README 均含 `#嘉立创EDA AI生态热身赛`；发布校验见 `docs/runs/video-publish.txt` |
 | 15 | 真实工程回归 | 至少一个非玩具/较大真实 `.eprj3` 工程可被提取并审阅 | 🟡 | 官方 AI 徽章工程（294 器件、74 网络、294 行 BOM）已用最终 CLI 实测导出成功：无 DRC 17.7s、含 DRC 29.9s；发现 `Import Changes` 同步噪声并已从 DRC 差异中过滤（复现记录：`docs/runs/badge-snapshot.txt`）。真实两版本差异审阅尚未做 |
-| 16 | 最终提交前独立复核 | 从干净克隆按 README 重跑单测 + 3 案例 + 真实模型案例；核对仓库公开、README 话题、视频话题 | ⬜ | 截至本表更新日尚未到提交阶段 |
+| 16 | 最终提交前独立复核 | 从干净副本按 README 重跑单测 + 3 案例 + 真实模型案例；核对仓库公开、README 话题、视频话题 | ✅（提交前最终版本仍需再跑一次） | 从公开 GitHub API zipball 下载干净归档（main@`848018d`）后重跑：55 项测试 OK、3 案例 PASS、DeepSeek 真实审阅 exit 0（live，deepseek-flash，2 findings / 0 rejected，最终中）；记录见 `docs/runs/clean-archive-verify.txt`。远端 clone 经代理两次 TLS 中断，改用公开 zipball 成功 |
 
 ## 已完成的可复现证据（截至 2026-12-17）
 
@@ -44,6 +44,6 @@
 - [x] `.env` / `.github_token` 不进仓库；2026-12-17 `git grep` 扫描无 Key/Token 形态字符串（见 `docs/runs/github-publish.txt`）；每次提交前复核
 - [x] 至少一家真实模型端到端运行成功并落盘 JSON/Markdown/日志（DeepSeek，`docs/runs/deepseek-param/`、`deepseek-decap/`；响应模型 `deepseek-flash`）
 - [x] 制作并发布演示视频（GitHub Release v0.1.0-demo，简介含统一话题）；README 含统一话题。注：当前是依据真实运行记录制作的讲解视频（非实时录屏），如评审需要可补实时录屏版
-- [ ] 从全新克隆按 README 重跑：单测、3 案例、真实模型案例（待最终文档推送后执行）
+- [x] 从公开 GitHub API zipball 下载干净归档并重跑：55 项测试、3 案例、DeepSeek 真实审阅全部通过（`docs/runs/clean-archive-verify.txt`）；提交前最终版本再跑一次
 - [x] 核对 `docs/model-validation.md` 中每条“实测通过”都有对应运行记录（DeepSeek：param / decap / 无 Key 降级）
 - [ ] 2027-02-12 截止前完成活动页最终提交（目标 2 月上旬完成，避免最后一天）

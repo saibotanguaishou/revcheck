@@ -1,0 +1,24 @@
+# Clean public-archive verification (2026-12-17, Asia/Shanghai)
+
+Source: https://api.github.com/repos/saibotanguaishou/revcheck/zipball/main
+Downloaded from the public GitHub API (HTTP 200, 250,427 bytes, valid zip).
+Extracted archive root: saibotanguaishou-revcheck-848018d (main at commit 848018d at download time).
+
+Commands run from the extracted root with Python 3.12.14 (bundled runtime):
+1) python -m unittest discover -s tests -t .
+   -> Ran 55 tests in ~0.56s
+   -> OK
+2) python examples/run_cases.py
+   -> [PASS] Case 1 param; [PASS] Case 2 decap; [PASS] Case 3 rename
+   -> All 3 deterministic cases passed.
+3) python -m revcheck review --base-snapshot examples/snapshots/revcheck-base.json \
+     --head-snapshot examples/snapshots/revcheck-param.json \
+     --notes "为降低灯珠亮度，将限流电阻 R1 从 330R 调小到 33R" \
+     --env-file <local ignored .env with DeepSeek key> --out clean-real-param
+   -> RevCheck 审阅完成：最终风险 中；确定性事实 1 条（高 0 / 关注 1 / 提示 0）
+   -> 大模型：deepseek / deepseek-flash；接受结论 2 条，拦截 0 条
+   -> exit 0
+   -> report.json: mode=live, ai.status=ok, model=deepseek-flash, findings=2, rejected=0, overall_risk=medium
+
+Secrets: the .env was read from the local ignored workspace path via --env-file; it is not part of the archive/repository. No API key is present in this record or in the clean archive.
+Note: a direct `git clone` over the network proxy failed twice with TLS connection drops; the public GitHub API zipball download succeeded instead. This does not affect repository accessibility (GitHub API shows public repo and commits; zipball HTTP 200).
