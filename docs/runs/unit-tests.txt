@@ -1,0 +1,108 @@
+﻿# RevCheck verification log
+Generated: 2026-12-17 12:32:26 +08:00
+
+## python -m unittest discover -s tests -t . -v
+python.exe : test_drc_new_error_is_high_and_resolved_is_info (tests.test_diff.DiffTests.test_drc_new_error_is_high_and_
+resolved_is_info) ... ok
+所在位置 行:14 字符: 13
++ $unittest = & $py -X utf8 -m unittest discover -s tests -t . -v 2>&1  ...
++             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_drc_new_er...is_info) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_footprint_part_and_attribute_changes (tests.test_diff.DiffTests.test_footprint_part_and_attribute_changes) ... ok
+test_identical_snapshots_have_no_facts (tests.test_diff.DiffTests.test_identical_snapshots_have_no_facts) ... ok
+test_net_split_detected (tests.test_diff.DiffTests.test_net_split_detected) ... ok
+test_parameter_change_single_fact (tests.test_diff.DiffTests.test_parameter_change_single_fact) ... ok
+test_pin_rewire_causing_net_merge_is_high (tests.test_diff.DiffTests.test_pin_rewire_causing_net_merge_is_high) ... ok
+test_removed_component_does_not_report_bom_row_renumbering (tests.test_diff.DiffTests.test_removed_component_does_not_r
+eport_bom_row_renumbering) ... ok
+test_rename_only_has_no_electrical_impact (tests.test_diff.DiffTests.test_rename_only_has_no_electrical_impact) ... ok
+test_rename_plus_new_component_is_still_a_rename (tests.test_diff.DiffTests.test_rename_plus_new_component_is_still_a_r
+ename) ... ok
+test_screen_for_llm_keeps_high_facts_first (tests.test_diff.DiffTests.test_screen_for_llm_keeps_high_facts_first) ... o
+k
+test_case_decap_removed (tests.test_examples.ExampleCaseTests.test_case_decap_removed) ... ok
+test_case_param_value_change (tests.test_examples.ExampleCaseTests.test_case_param_value_change) ... ok
+test_case_rename_only_no_electrical_change (tests.test_examples.ExampleCaseTests.test_case_rename_only_no_electrical_ch
+ange) ... ok
+test_designator_outside_cited_evidence_is_rejected (tests.test_grounding.GroundingTests.test_designator_outside_cited_e
+vidence_is_rejected) ... ok
+test_drc_fact_allows_designators_found_in_its_own_text (tests.test_grounding.GroundingTests.test_drc_fact_allows_design
+ators_found_in_its_own_text) ... ok
+test_finding_without_impact_or_action_is_rejected (tests.test_grounding.GroundingTests.test_finding_without_impact_or_a
+ction_is_rejected) ... ok
+test_max_risk_order (tests.test_grounding.GroundingTests.test_max_risk_order) ... ok
+test_missing_evidence_ids_is_rejected (tests.test_grounding.GroundingTests.test_missing_evidence_ids_is_rejected) ... o
+k
+test_multiple_evidence_ids_allow_union_of_entities (tests.test_grounding.GroundingTests.test_multiple_evidence_ids_allo
+w_union_of_entities) ... ok
+test_non_object_input_rejected (tests.test_grounding.GroundingTests.test_non_object_input_rejected) ... ok
+test_severity_and_overall_normalisation (tests.test_grounding.GroundingTests.test_severity_and_overall_normalisation) .
+.. ok
+test_unknown_designator_like_token_does_not_false_reject (tests.test_grounding.GroundingTests.test_unknown_designator_l
+ike_token_does_not_false_reject) ... ok
+test_unknown_evidence_id_is_rejected (tests.test_grounding.GroundingTests.test_unknown_evidence_id_is_rejected) ... ok
+test_valid_finding_is_accepted (tests.test_grounding.GroundingTests.test_valid_finding_is_accepted) ... ok
+test_http_401_is_not_retried (tests.test_llm.HTTPClientTests.test_http_401_is_not_retried) ... ok
+test_http_503_is_retried_once (tests.test_llm.HTTPClientTests.test_http_503_is_retried_once) ... ok
+test_http_roundtrip_path_auth_and_payload (tests.test_llm.HTTPClientTests.test_http_roundtrip_path_auth_and_payload) ..
+. ok
+test_config_from_env_and_overrides (tests.test_llm.LLMTests.test_config_from_env_and_overrides) ... ok
+test_config_missing_vars_raises_helpful_error (tests.test_llm.LLMTests.test_config_missing_vars_raises_helpful_error) .
+.. ok
+test_degraded_result_keeps_rule_floor (tests.test_llm.LLMTests.test_degraded_result_keeps_rule_floor) ... ok
+test_invalid_json_triggers_one_repair_round (tests.test_llm.LLMTests.test_invalid_json_triggers_one_repair_round) ... o
+k
+test_invalid_json_twice_raises (tests.test_llm.LLMTests.test_invalid_json_twice_raises) ... ok
+test_parse_json_loose (tests.test_llm.LLMTests.test_parse_json_loose) ... ok
+test_rule_risk_floor_cannot_be_silently_lowered (tests.test_llm.LLMTests.test_rule_risk_floor_cannot_be_silently_lowere
+d) ... ok
+test_run_ai_review_accepts_grounded_finding (tests.test_llm.LLMTests.test_run_ai_review_accepts_grounded_finding) ... o
+k
+test_unsupported_designator_is_rejected (tests.test_llm.LLMTests.test_unsupported_designator_is_rejected) ... ok
+test_ai_findings_and_facts_render_separately (tests.test_report.ReportTests.test_ai_findings_and_facts_render_separatel
+y) ... ok
+test_default_regression_checks_cover_fact_kinds (tests.test_report.ReportTests.test_default_regression_checks_cover_fac
+t_kinds) ... ok
+test_degraded_mode_surfaces_error_and_keeps_facts (tests.test_report.ReportTests.test_degraded_mode_surfaces_error_and_
+keeps_facts) ... ok
+test_markdown_table_cells_escape_pipes_and_newlines (tests.test_report.ReportTests.test_markdown_table_cells_escape_pip
+es_and_newlines) ... ok
+test_no_facts_report (tests.test_report.ReportTests.test_no_facts_report) ... ok
+test_offline_mode_does_not_call_ai (tests.test_report.ReportTests.test_offline_mode_does_not_call_ai) ... ok
+test_build_snapshot_normalises_components_nets_bom (tests.test_snapshots.SnapshotTests.test_build_snapshot_normalises_c
+omponents_nets_bom) ... ok
+test_drc_items_are_normalised_and_sorted (tests.test_snapshots.SnapshotTests.test_drc_items_are_normalised_and_sorted) 
+... ok
+test_example_snapshots_are_valid_current_schema (tests.test_snapshots.SnapshotTests.test_example_snapshots_are_valid_cu
+rrent_schema) ... ok
+test_load_snapshot_rejects_wrong_schema_or_missing_parts (tests.test_snapshots.SnapshotTests.test_load_snapshot_rejects
+_wrong_schema_or_missing_parts) ... ok
+test_parse_bom_handles_comma_separated (tests.test_snapshots.SnapshotTests.test_parse_bom_handles_comma_separated) ... 
+ok
+test_parse_bom_requires_designator (tests.test_snapshots.SnapshotTests.test_parse_bom_requires_designator) ... ok
+test_parse_netlist_rejects_bad_json_and_wrong_shape (tests.test_snapshots.SnapshotTests.test_parse_netlist_rejects_bad_
+json_and_wrong_shape) ... ok
+test_snapshot_from_extraction_preserves_warnings (tests.test_snapshots.SnapshotTests.test_snapshot_from_extraction_pres
+erves_warnings) ... ok
+
+----------------------------------------------------------------------
+Ran 50 tests in 0.540s
+
+OK
+
+## python examples/run_cases.py
+[PASS] Case 1 param — 参数变更：R1 Comment 330R→33R
+    expected: 仅 1 条 param_changed（R1 330R→33R）；规则提示=中
+        got:      E001 param_changed: R1 的 Comment 从「330R」变为「33R」
+
+[PASS] Case 2 decap — 移除器件：删除去耦电容 C1（100nF）
+    expected: 仅 1 条 component_removed（C1，100nF）；不因 BOM 行号变化产生伪变更；规则提示=中
+        got:      E001 component_removed: 移除器件 C1（改版前为 100nF）
+
+[PASS] Case 3 rename — 仅重命名：网络 LED_A→LED_DRIVE，引脚不变
+    expected: 仅 1 条 net_renamed（LED_A→LED_DRIVE，无电气影响）；不误报引脚改接；规则提示=无
+        got:      E001 net_renamed: 网络仅重命名：LED_A → LED_DRIVE（引脚归属不变，无电气影响）
+
+All 3 deterministic cases passed. (Snapshots were exported by JLCEDA Pro 4.1.60.198f38ab through the built-in CLI.)
