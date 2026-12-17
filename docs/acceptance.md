@@ -40,10 +40,10 @@
 
 - [x] 活动页提交报名立项（2026-12-17 已提交，主人确认；官方审核结果待本人关注群/页面）
 - [x] 创建 GitHub 公开仓库，推送本地连续提交；确认赛事期间公开可访问（<https://github.com/saibotanguaishou/revcheck>，公开，持续推送）
-- [ ] 完成活动页“提交作品”步骤（报名≠作品提交；按页面要求填写仓库、视频链接等，需本人操作；截止 2027-02-12）
+- [x] 完成活动页“提交作品”步骤（主人于 2026-12-17 确认已提交；报名≠作品提交；具体页面内容/提交编号以主人保存的页面或截图为准）
 - [x] `.env` / `.github_token` 不进仓库；2026-12-17 `git grep` 扫描无 Key/Token 形态字符串（见 `docs/runs/github-publish.txt`）；每次提交前复核
 - [x] 至少一家真实模型端到端运行成功并落盘 JSON/Markdown/日志（DeepSeek，`docs/runs/deepseek-param/`、`deepseek-decap/`；响应模型 `deepseek-flash`）
 - [x] 制作并发布演示视频（GitHub Release v0.1.0-demo，简介含统一话题）；README 含统一话题。注：当前是依据真实运行记录制作的讲解视频（非实时录屏），如评审需要可补实时录屏版
 - [x] 从公开 GitHub API zipball 下载干净归档并重跑：55 项测试、3 案例、DeepSeek 真实审阅全部通过（`docs/runs/clean-archive-verify.txt`）；提交前最终版本再跑一次
 - [x] 核对 `docs/model-validation.md` 中每条“实测通过”都有对应运行记录（DeepSeek：param / decap / 无 Key 降级）
-- [ ] 2027-02-12 截止前完成活动页最终提交（目标 2 月上旬完成，避免最后一天）
+- [x] 活动页最终作品提交已于 2026-12-17 完成（主人确认，早于 2027-02-12 截止）；后续：关注审核/评审公示（2027-03-01 至 2027-03-08），评审期间保持仓库与视频公开可访问
