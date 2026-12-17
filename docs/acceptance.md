@@ -19,7 +19,7 @@
 | 11 | 开源交付：目标验收表 | 本文件 | ✅（持续更新） | `docs/acceptance.md` |
 | 12 | 开源交付：≥3 个可运行测试案例 | 仓库自带案例、命令与预期结果 | ✅ | `examples/run_cases.py`、`tests/`、README 第 6 节 |
 | 13 | GitHub 公开仓库与真实连续提交记录 | 赛事期间新建公开仓库；从启动起保留连续提交，不能截止前一次性上传 | ✅（持续提交中） | 公开仓库 <https://github.com/saibotanguaishou/revcheck>；`main` 已推送 5 个提交（`a1c8578` → `8152e6d`），`private=false`；验证记录见 `docs/runs/github-publish.txt`；后续里程碑继续推送 |
-| 14 | 项目演示视频 | 展示使用场景、真实输入/操作/可核验结果、条件变化/异常处理、完成情况与限制 | ⬜ | 待真实模型 + 录屏/脚本生成；视频简介/发布话题须带 `#嘉立创EDA AI生态热身赛` |
+| 14 | 项目演示视频 | 展示使用场景、真实输入/操作/可核验结果、条件变化/异常处理、完成情况与限制 | ✅ | 已发布：GitHub Release `v0.1.0-demo` <https://github.com/saibotanguaishou/revcheck/releases/tag/v0.1.0-demo>。MP4 约 56.2 MB、4:58、1080p/24fps、中文合成旁白；**根据真实运行记录制作的讲解演示，不是实时录屏**（已如实标注）。Release 简介与 README 均含 `#嘉立创EDA AI生态热身赛`；发布校验见 `docs/runs/video-publish.txt` |
 | 15 | 真实工程回归 | 至少一个非玩具/较大真实 `.eprj3` 工程可被提取并审阅 | 🟡 | 官方 AI 徽章工程（294 器件、74 网络、294 行 BOM）已用最终 CLI 实测导出成功：无 DRC 17.7s、含 DRC 29.9s；发现 `Import Changes` 同步噪声并已从 DRC 差异中过滤（复现记录：`docs/runs/badge-snapshot.txt`）。真实两版本差异审阅尚未做 |
 | 16 | 最终提交前独立复核 | 从干净克隆按 README 重跑单测 + 3 案例 + 真实模型案例；核对仓库公开、README 话题、视频话题 | ⬜ | 截至本表更新日尚未到提交阶段 |
 
@@ -33,16 +33,17 @@
 | 实时路径模式（base→param/decap/rename） | 成功；离线报告已生成 | `examples/reports/offline-param/`、`offline-decap/`、`offline-rename/` |
 | Git 模式（两 commit 测试仓库，工程目录跨版本改名） | 成功；事实正确（R1 Comment 330R→33R） | `docs/runs/git-mode-param/`（真实 CLI 提取、含 DRC、HEAD~1→HEAD） |
 | 真实大模型（DeepSeek） | 案例 1、2 成功（`status=ok`，模型响应 `deepseek-flash`，接受 2/1 条，拦截 0）；案例 3 未调用；缺 Key 降级退出码 2 | `docs/runs/deepseek-param/`、`deepseek-decap/`、`deepseek-rename/`、`degraded-no-key/`；记录见 `docs/model-validation.md` |
-| GitHub 公开仓库 | `saibotanguaishou/revcheck`，`private=false`，默认分支 `main`，5 个提交（`a1c8578`→`8152e6d`） | <https://github.com/saibotanguaishou/revcheck>；`docs/runs/github-publish.txt` |
+| GitHub 公开仓库 | `saibotanguaishou/revcheck`，`private=false`，默认分支 `main`，从 `a1c8578` 起持续推送（最新以远程 main 为准） | <https://github.com/saibotanguaishou/revcheck>；`docs/runs/github-publish.txt` |
+| 演示视频（GitHub Release 资产） | `v0.1.0-demo` 已发布为公开 release；资产 `RevCheck_demo.mp4` 58,946,872 bytes，297.83s，含音视频轨；Release 简介含参赛话题 | <https://github.com/saibotanguaishou/revcheck/releases/tag/v0.1.0-demo>；`docs/runs/video-publish.txt` |
 
 ## 最终提交前必须补齐（Checklist）
 
 - [x] 活动页提交报名立项（2026-12-17 已提交，主人确认；官方审核结果待本人关注群/页面）
-- [x] 创建 GitHub 公开仓库，推送本地连续提交；确认赛事期间公开可访问（<https://github.com/saibotanguaishou/revcheck>，公开，5 个提交）
-- [ ] 录屏/发布演示视频（简介带统一话题），并完成活动页“提交作品”步骤（报名≠作品提交）
-- [ ] `.env` 不进仓库；确认 `git grep` 不包含任何 API Key
-- [ ] 至少一家真实模型端到端运行成功并落盘 JSON/Markdown/日志
-- [ ] 录制并发布演示视频（简介含统一话题），README 含统一话题
-- [ ] 从全新克隆按 README 重跑：单测、3 案例、真实模型案例
-- [ ] 核对 `docs/model-validation.md` 中每条“实测通过”都有对应运行记录
-- [ ] 2027-02-12 截止前提交（目标 2 月上旬完成，避免最后一天）
+- [x] 创建 GitHub 公开仓库，推送本地连续提交；确认赛事期间公开可访问（<https://github.com/saibotanguaishou/revcheck>，公开，持续推送）
+- [ ] 完成活动页“提交作品”步骤（报名≠作品提交；按页面要求填写仓库、视频链接等，需本人操作；截止 2027-02-12）
+- [x] `.env` / `.github_token` 不进仓库；2026-12-17 `git grep` 扫描无 Key/Token 形态字符串（见 `docs/runs/github-publish.txt`）；每次提交前复核
+- [x] 至少一家真实模型端到端运行成功并落盘 JSON/Markdown/日志（DeepSeek，`docs/runs/deepseek-param/`、`deepseek-decap/`；响应模型 `deepseek-flash`）
+- [x] 制作并发布演示视频（GitHub Release v0.1.0-demo，简介含统一话题）；README 含统一话题。注：当前是依据真实运行记录制作的讲解视频（非实时录屏），如评审需要可补实时录屏版
+- [ ] 从全新克隆按 README 重跑：单测、3 案例、真实模型案例（待最终文档推送后执行）
+- [x] 核对 `docs/model-validation.md` 中每条“实测通过”都有对应运行记录（DeepSeek：param / decap / 无 Key 降级）
+- [ ] 2027-02-12 截止前完成活动页最终提交（目标 2 月上旬完成，避免最后一天）

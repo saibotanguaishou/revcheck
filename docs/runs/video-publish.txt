@@ -1,0 +1,32 @@
+# Demo video publication record (2026-12-17, Asia/Shanghai)
+
+Title    : RevCheck v0.1.0 演示视频与首个可运行版本
+Release  : https://github.com/saibotanguaishou/revcheck/releases/tag/v0.1.0-demo
+Asset    : RevCheck_demo.mp4
+Size     : 58,946,872 bytes (~56.2 MB)
+SHA-256  : e8bb613d8434a39057963c8c94dccf6c2cb9cd4f28831d6391be90318e462c69
+Format   : MP4, 1080p/24fps, H.264 video + AAC audio track, duration 297.83 s (~4:58)
+Asset URL: https://github.com/saibotanguaishou/revcheck/releases/download/v0.1.0-demo/RevCheck_demo.mp4
+Release body contains the required competition topic: #嘉立创EDA AI生态热身赛
+Public verification: GitHub API release tag v0.1.0-demo draft=false prerelease=false; asset state=uploaded;
+  HEAD request to the asset URL followed redirect and returned HTTP 200 with Content-Length=58946872.
+
+Production method:
+- 10-slide 16:9 deck generated with python-pptx from the real outputs recorded in docs/runs/deepseek-* and docs/runs/degraded-no-key.
+- Chinese narration (Microsoft Huihui Desktop, Windows SAPI), one WAV per slide, inserted into the deck and exported via PowerPoint 2016+ CreateVideo with timings and narrations.
+- This is a narrated-slide demo built from real run records, NOT a live screen recording. The narration and slides explicitly say so where relevant; commands and outputs shown are real 2026-12-17 run records.
+- The video file is distributed as a GitHub Release asset (not committed to git) to keep the repository clone small.
+
+Content coverage:
+1. Problem and positioning
+2. Two-layer design: deterministic facts vs evidence-grounded LLM review
+3. EDA integration and workflow (real lceda-pro 4.1.60, temp copy read-only)
+4. Input board + parameter change R1 330R -> 33R with suspicious intent note
+5. Real DeepSeek run: final risk medium, 2 accepted findings / 0 rejected, 1,539 tokens, requested deepseek-chat -> response deepseek-flash
+6. Report reading: fact E001 + two AI findings (intent contradiction, current/power review)
+7. Case 2 remove decoupling cap (accepted 1 finding) and Case 3 rename-only (no model call, no false alarm)
+8. Guardrails and missing-key degraded mode (exit code 2, deterministic facts preserved)
+9. Engineering evidence: real 294-component badge project extracted, DRC sync-noise filter, 55 tests, 3 cases, zero third-party runtime dependencies
+10. Scope/limitations and closing
+
+Known limitation: the video is a narrated slideshow rather than a live screen capture; the README states this. If desired, a live screen-recorded demo can be produced later as an additional asset.
