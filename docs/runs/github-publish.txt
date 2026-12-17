@@ -1,0 +1,25 @@
+# GitHub publication verification (2026-12-17, Asia/Shanghai)
+
+Repository : https://github.com/saibotanguaishou/revcheck
+Visibility : public (private=false)
+Owner      : saibotanguaishou
+Default    : main
+pushed_at  : 2026-12-17T05:16:12Z
+
+Verified through GitHub REST API (read-only, unauthenticated public endpoints):
+- GET /repos/saibotanguaishou/revcheck           -> full_name=saibotanguaishou/revcheck, private=false
+- GET /repos/.../branches/main                    -> sha=8152e6d (short)
+- GET /repos/.../commits?per_page=10              -> 5 commits on main:
+  a1c8578 feat: bootstrap RevCheck with live LCEDA extraction, deterministic revision diff and grounded AI review
+  5b069d0 docs: record passing 50-test suite and three-case deterministic verification
+  c3a833b fix: filter editor sync noise from DRC diffs and harden offline CLI path; add real-project regression notes
+  e8d0d1f docs: add all-cases runner and demo video storyboard
+  8152e6d docs: record DeepSeek real-model validation runs, degraded-mode evidence and updated acceptance status
+- Root tree: .env.example, .gitignore, LICENSE, README.md, docs, examples, pyproject.toml, revcheck, tests
+- README.md present at repository root and contains the competition tag #嘉立创EDA AI生态热身赛
+
+Secret hygiene check (local git index):
+- `git ls-files` contains neither `.env` nor `.github_token`
+- tracked files contain no token-like strings (scan for ghp_/github_pat_/sk- long patterns returned none)
+
+Note: subsequent commits (README acceptance updates) will be pushed on top of 8152e6d; the remote history above is the state verified at this timestamp.
