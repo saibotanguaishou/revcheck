@@ -1,0 +1,144 @@
+{
+  "tool": {
+    "name": "RevCheck",
+    "version": "0.1.0"
+  },
+  "created_at": "2026-12-17 12:51:59 +0800",
+  "mode": "live",
+  "notes": "评估去掉电源去耦电容 C1（100nF），确认电源完整性是否仍可接受",
+  "base": {
+    "project": "revcheck-demo",
+    "ref": "snapshot",
+    "backend": {
+      "name": "lceda-cli",
+      "cli_version": "4.1.60.198f38ab",
+      "netlist_file": "revcheck-net.enet",
+      "bom_file": "revcheck-bom.csv",
+      "include_drc": true
+    },
+    "generated_at": "2026-12-17T04:05:04Z"
+  },
+  "head": {
+    "project": "revcheck-decap",
+    "ref": "snapshot",
+    "backend": {
+      "name": "lceda-cli",
+      "cli_version": "4.1.60.198f38ab",
+      "netlist_file": "revcheck-net.enet",
+      "bom_file": "revcheck-bom.csv",
+      "include_drc": true
+    },
+    "generated_at": "2026-12-17T04:05:38Z"
+  },
+  "rule_risk": "medium",
+  "overall_risk": "medium",
+  "counts": {
+    "facts": 1,
+    "high": 0,
+    "attention": 1,
+    "info": 0
+  },
+  "facts": [
+    {
+      "kind": "component_removed",
+      "severity_hint": "attention",
+      "subject": "C1",
+      "attribute": "",
+      "before": {
+        "pins": {
+          "1": "VCC",
+          "2": "GND"
+        },
+        "bom": {
+          "No.": "1",
+          "Quantity": "1",
+          "Comment": "100nF",
+          "Footprint": "C0603",
+          "Value": "",
+          "Manufacturer Part": "",
+          "Manufacturer": "",
+          "Supplier Part": "",
+          "Supplier": ""
+        }
+      },
+      "after": "",
+      "summary": "移除器件 C1（改版前为 100nF）",
+      "entities": [
+        "C1"
+      ],
+      "nets": [
+        "GND",
+        "VCC"
+      ],
+      "details": {
+        "pins": {
+          "1": "VCC",
+          "2": "GND"
+        },
+        "bom": {
+          "No.": "1",
+          "Quantity": "1",
+          "Comment": "100nF",
+          "Footprint": "C0603",
+          "Value": "",
+          "Manufacturer Part": "",
+          "Manufacturer": "",
+          "Supplier Part": "",
+          "Supplier": ""
+        }
+      },
+      "electrical": true,
+      "id": "E001"
+    }
+  ],
+  "ai": {
+    "status": "ok",
+    "provider": "deepseek",
+    "model_requested": "deepseek-chat",
+    "model": "deepseek-flash",
+    "base_url": "https://api.deepseek.com/v1",
+    "usage": {
+      "prompt_tokens": 1098,
+      "completion_tokens": 456,
+      "total_tokens": 1554,
+      "prompt_tokens_details": {
+        "cached_tokens": 384
+      },
+      "prompt_cache_hit_tokens": 384,
+      "prompt_cache_miss_tokens": 714
+    },
+    "rule_risk": "medium",
+    "ai_overall_risk": "medium",
+    "overall_risk": "medium",
+    "summary": "本次改版仅移除跨接在 VCC 与 GND 之间的 100nF 电容 C1，属于实质性电气变更而非重命名。该器件是电源去耦电容，移除后 VCC 网络的局部高频去耦能力可能下降，需结合电源完整性要求确认是否可接受。",
+    "findings": [
+      {
+        "title": "移除 VCC-GND 去耦电容 C1",
+        "severity": "medium",
+        "evidence_ids": [
+          "E001"
+        ],
+        "impact": "C1 原跨接 VCC 与 GND，容值 100nF，属于典型电源去耦配置；移除后 VCC 网络可能缺少局部高频去耦，若负载存在快速瞬态电流或对电源噪声敏感，则可能影响电源完整性。",
+        "action": "确认 VCC 网络是否仍有其他去耦电容或稳压器输出电容覆盖该频段；若没有，建议评估恢复 C1 或在负载附近补充去耦，并复测 VCC 纹波与瞬态响应。",
+        "basis": "fact"
+      }
+    ],
+    "rejected": [],
+    "open_questions": [
+      "VCC 网络上是否还有其他去耦电容或电源模块输出电容，其容值与布局是否足以替代 C1？",
+      "VCC 所供负载的瞬态电流与噪声敏感度是否允许移除该 100nF 去耦电容？",
+      "移除 C1 后 PCB 上是否遗留孤立焊盘或需同步更新 BOM 与装配图？"
+    ],
+    "regression_checks": [
+      "复测 VCC 电源纹波与负载瞬态响应，确认移除 C1 后仍在规格内。",
+      "核对 VCC 网络其余去耦电容的容值、数量与布局位置。",
+      "检查 PCB 上 C1 焊盘处理及 BOM、装配图与原理图的一致性。",
+      "确认 DRC 结果未因移除 C1 产生新的悬空网络或封装问题。"
+    ],
+    "warnings": []
+  },
+  "snapshots": {
+    "base": "base-snapshot.json",
+    "head": "head-snapshot.json"
+  }
+}

@@ -10,11 +10,11 @@
 | 2 | 实质接入嘉立创EDA（`lceda-pro` CLI / `.eprj3`） | 无头会话打开真实 `.eprj3`，调编辑器 API 导出网表/BOM/DRC；只读、不写回工程 | ✅ | `examples/snapshots/revcheck-*.json` 的 `backend` 为 `lceda-cli` + `4.1.60.198f38ab`；四个示例工程与离线报告由实时提取生成；`revcheck/lceda.py` 在临时副本上操作 |
 | 3 | 规范化快照正确 | 网表引脚→网络、BOM 字段、DRC 条目、内部 UUID 剔除、BOM 合并位号展开 | ✅ | `tests/test_snapshots.py`；`examples/snapshots/revcheck-base.json`（4 器件、3 网络、4 行 BOM） |
 | 4 | 确定性差异引擎 | 参数、封装、料号、器件增删、BOM 收录、引脚改接、网络合并/拆分、仅改名、DRC 新增/消除均被覆盖；BOM 行号变化与 DRC 同步噪声不误报 | ✅ | `tests/test_diff.py`（11 项）；`examples/run_cases.py` 三个真实案例全部 PASS |
-| 5 | 三个可运行测试案例 | 案例 1 参数 330R→33R；案例 2 删去耦电容 C1；案例 3 仅改网络名；预期结果明确 | ✅（确定性层） / 🟡（AI 层） | `python examples/run_cases.py` 输出见 `docs/runs/`；离线报告在 `examples/reports/offline-param`、`offline-decap`、`offline-rename`；真实模型案例记录待补 |
-| 6 | AI 是核心能力且接入真实大模型（AI Agent 赛道必备） | 同一版本在至少一家厂商的真实模型上跑通并留存运行记录 | ⬜ | 已用本地 HTTP stub 验证请求/解析/重试/降级路径（`tests/test_llm.py`）；**缺少可用 API Key，真实厂商实测待完成** |
-| 7 | AI 结论可验证（每条 finding 有证据） | 缺证据/假编号/越界位号/空泛结论被拦截；规则下限不被 AI 压低；被拦截理由可见 | ✅（实现与单测） | `tests/test_grounding.py`、`tests/test_llm.py`；`revcheck/grounding.py`；报告第 4 节 |
-| 8 | 模型可切换、多厂商兼容性 | OpenAI 兼容接口可配置；记录实测通过的厂商/模型版本，未测不虚报 | 🟡 | 接口与配置已完成（`revcheck/llm.py`、`.env.example`）；实测记录在 `docs/model-validation.md`（待填） |
-| 9 | 异常与降级处理 | 缺 Key/网络/HTTP 错误/非法 JSON 时仍产出确定性报告并给出明确原因；缺文件/非法工程给出可读错误 | ✅ | `tests/test_llm.py`（401 不重试、503 重试一次、两次非法 JSON、降级函数）；`tests/test_report.py` 降级渲染；真实网络错误待实测 |
+| 5 | 三个可运行测试案例 | 案例 1 参数 330R→33R；案例 2 删去耦电容 C1；案例 3 仅改网络名；预期结果明确 | ✅ | `python examples/run_cases.py` 输出见 `docs/runs/unit-tests.txt`；离线报告在 `examples/reports/offline-*`；真实模型报告在 `docs/runs/deepseek-param/`、`docs/runs/deepseek-decap/`、`docs/runs/deepseek-rename/` |
+| 6 | AI 是核心能力且接入真实大模型（AI Agent 赛道必备） | 同一版本在至少一家厂商的真实模型上跑通并留存运行记录 | ✅ | DeepSeek API 实测通过：请求 `deepseek-chat`、响应 `model=deepseek-flash`；案例 1 接受 2 条 findings/拦截 0、最终风险中；案例 2 接受 1/拦截 0、最终风险中；记录与 token 用量见 `docs/model-validation.md`、`docs/runs/deepseek-param/`、`docs/runs/deepseek-decap/` |
+| 7 | AI 结论可验证（每条 finding 有证据） | 缺证据/假编号/越界位号/空泛结论被拦截；规则下限不被 AI 压低；被拦截理由可见 | ✅ | 实现与单测：`tests/test_grounding.py`、`tests/test_llm.py`、`revcheck/grounding.py`；真实 DeepSeek 两次运行被拦截 0 条、所有 findings 均引用真实存在的 E001（见 `docs/runs/deepseek-*/report.json`）；被拦截理由在报告第 4 节 |
+| 8 | 模型可切换、多厂商兼容性 | OpenAI 兼容接口可配置；记录实测通过的厂商/模型版本，未测不虚报 | 🟡 | 接口与配置已完成（`revcheck/llm.py`、`.env.example`）；**实测通过 1 家：DeepSeek（响应模型 `deepseek-flash`，请求 `deepseek-chat`）**；其他厂商未测、不计入通过数量；记录见 `docs/model-validation.md` |
+| 9 | 异常与降级处理 | 缺 Key/网络/HTTP 错误/非法 JSON 时仍产出确定性报告并给出明确原因；缺文件/非法工程给出可读错误 | ✅ | 缺 Key 降级真实运行：退出码 2，`docs/runs/degraded-no-key/report.json`（mode=degraded，事实保留）；`tests/test_llm.py`（401 不重试、503 重试一次、两次非法 JSON、降级函数）；`tests/test_report.py` 降级渲染；真实网络超时/429 未实测（仅本地 stub 与单测） |
 | 10 | 开源交付：中文 README、安装/运行步骤 | 新用户能照 README 复现案例 | 🟡 | `README.md` 初稿完成；发 GitHub 前做一次干净目录复现 |
 | 11 | 开源交付：目标验收表 | 本文件 | ✅（持续更新） | `docs/acceptance.md` |
 | 12 | 开源交付：≥3 个可运行测试案例 | 仓库自带案例、命令与预期结果 | ✅ | `examples/run_cases.py`、`tests/`、README 第 6 节 |
@@ -32,7 +32,7 @@
 | 实时 CLI 快照（四个示例工程） | 成功；每个约 15–17 秒（含 DRC） | `examples/snapshots/`；`examples/reports/offline-*/report.json` 中 `backend` |
 | 实时路径模式（base→param/decap/rename） | 成功；离线报告已生成 | `examples/reports/offline-param/`、`offline-decap/`、`offline-rename/` |
 | Git 模式（两 commit 测试仓库，工程目录跨版本改名） | 成功；事实正确（R1 Comment 330R→33R） | `docs/runs/git-mode-param/`（真实 CLI 提取、含 DRC、HEAD~1→HEAD） |
-| 真实大模型 | 未运行（无 Key） | 待填 `docs/model-validation.md` |
+| 真实大模型（DeepSeek） | 案例 1、2 成功（`status=ok`，模型响应 `deepseek-flash`，接受 2/1 条，拦截 0）；案例 3 未调用；缺 Key 降级退出码 2 | `docs/runs/deepseek-param/`、`deepseek-decap/`、`deepseek-rename/`、`degraded-no-key/`；记录见 `docs/model-validation.md` |
 
 ## 最终提交前必须补齐（Checklist）
 

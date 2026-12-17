@@ -82,7 +82,7 @@ python -m revcheck review \
   --out examples/reports/model-param
 ```
 
-真实模型运行记录、模型名称/版本与预期结果见 [`docs/model-validation.md`](docs/model-validation.md)。多用几家模型只需复制 `.env` 为不同文件并用 `--env-file .env.qwen` 等切换；环境变量始终优先于 `.env`。
+真实模型运行记录、模型名称/版本与预期结果见 [`docs/model-validation.md`](docs/model-validation.md)。**实测状态：DeepSeek 已跑通案例 1/2**（请求模型 `deepseek-chat`，API 响应 `deepseek-flash`），案例 3 由确定性层处理、未调用模型。多用几家模型只需复制 `.env` 为不同文件并用 `--env-file .env.qwen` 等切换；环境变量始终优先于 `.env`。
 
 ### 4.3 实时工程 + 真实大模型（经嘉立创EDA CLI 提取）
 
@@ -137,11 +137,13 @@ python -m revcheck snapshot examples/projects/demo-base -o /tmp/base.json
 
 案例工程位于 `examples/projects/`，基线为 J1 输入排针、R1 330R、C1 100nF、D1 红色 LED 的小板（VCC 供电、R1 限流、C1 去耦、D1 指示）。设计 JSON 与生成器用法见 `examples/designs/`。
 
-| # | 改版 | 预期确定性事实（实际运行通过） | 离线风险提示 | 启用真实模型后应重点关注（待模型实测记录） |
+| # | 改版 | 预期确定性事实（实际运行通过） | 离线风险提示 | 真实模型实测关注点（DeepSeek，2026-12-17） |
 |---|---|---|---|---|
-| 1 | **参数变更**：R1 `Comment` 330R → 33R | `E001 param_changed`：`R1 的 Comment 从「330R」变为「33R」` | 中 | 限流值约降为 1/10，LED 电流可能显著增大；需核对 LED 额定电流、驱动源能力并实测 |
-| 2 | **移除器件**：删除去耦电容 C1（100nF） | `E001 component_removed`：`移除器件 C1（改版前为 100nF）`；不含 BOM 行号伪变更 | 中 | 电源/输入去耦容量消失，纹波或瞬态响应可能变差；需确认是否有其他去耦及布局回流影响 |
-| 3 | **仅重命名**：网络 `LED_A` → `LED_DRIVE`，引脚不变 | `E001 net_renamed`，`electrical=false`，规则提示=无；不调用模型 | 无 | 不产生 AI findings；报告只陈述「仅重命名，无电气影响」；若外部约束引用旧网络名需同步更新 |
+| 1 | **参数变更**：R1 `Comment` 330R → 33R | `E001 param_changed`：`R1 的 Comment 从「330R」变为「33R」` | 中 | 识别 R1 减小约 10 倍，提示 LED 电流/功耗与封装风险；还发现改版说明「降低亮度」与减小阻值方向相反（2 条 findings，拦截 0，最终=中） |
+| 2 | **移除器件**：删除去耦电容 C1（100nF） | `E001 component_removed`：`移除器件 C1（改版前为 100nF）`；不含 BOM 行号伪变更 | 中 | 判定 C1 为 VCC–GND 电源去耦；提示局部高频去耦可能下降，建议确认其他去耦并复测 VCC 纹波/瞬态（1 条 finding，拦截 0，最终=中） |
+| 3 | **仅重命名**：网络 `LED_A` → `LED_DRIVE`，引脚不变 | `E001 net_renamed`，`electrical=false`，规则提示=无；不调用模型 | 无 | 确定性层处理，正确判为无电气影响；未调用模型，未产生 AI findings |
+
+> 案例 1 的改版说明故意写成“为降低灯珠亮度，将 R1 从 330R 调小到 33R”这一方向可疑的需求（正常应为增大阻值或提高电流）——实测中模型没有顺着说明附和，而是主动指出了矛盾。运行记录与 token 用量见 [`docs/runs/deepseek-param/report.md`](docs/runs/deepseek-param/report.md)、[`docs/runs/deepseek-decap/report.md`](docs/runs/deepseek-decap/report.md)、[`docs/runs/deepseek-rename/report.md`](docs/runs/deepseek-rename/report.md) 及 [`docs/model-validation.md`](docs/model-validation.md)。
 
 运行：
 ```bash
@@ -213,9 +215,9 @@ RevCheck/
 
 ## 10. 开发状态与计划
 
-- 2026-12-17：完成真实 EDA CLI 提取、快照规范、确定性差异、接地校验、报告渲染、三个案例与离线报告、55 项单元测试。
-- 进行中：真实大模型实测（至少一家，争取多家兼容性记录）、README/验收表完善、GitHub 公开仓库与连续提交、演示视频。
-- 计划：2027-01 完成真实模型与多厂商验证、健壮性/边界案例；2027-02 初完成演示视频与最终提交（截止 2027-02-12，不卡点）。
+- 2026-12-17：完成真实 EDA CLI 提取、快照规范、确定性差异、接地校验、报告渲染、三个案例与离线报告、55 项单元测试；**DeepSeek 真实模型实测通过案例 1/2**（模型响应 `deepseek-flash`），案例 3 正确不调用模型；无 Key 降级（退出码 2）已完成真实 CLI 运行。
+- 进行中：GitHub 公开仓库创建与推送、演示视频录制、验收表证据补齐。
+- 计划：2026-12 至 2027-01 争取多厂商实测（当前仅 DeepSeek 1 家实测通过，未测厂商不计入）、健壮性与边界案例；2027-02 初完成演示视频与最终提交（截止 2027-02-12，不卡点）。
 
 ## 11. 致谢与许可
 

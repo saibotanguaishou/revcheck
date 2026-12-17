@@ -1,0 +1,83 @@
+{
+  "tool": {
+    "name": "RevCheck",
+    "version": "0.1.0"
+  },
+  "created_at": "2026-12-17 13:02:46 +0800",
+  "mode": "degraded",
+  "notes": "",
+  "base": {
+    "project": "revcheck-demo",
+    "ref": "snapshot",
+    "backend": {
+      "name": "lceda-cli",
+      "cli_version": "4.1.60.198f38ab",
+      "netlist_file": "revcheck-net.enet",
+      "bom_file": "revcheck-bom.csv",
+      "include_drc": true
+    },
+    "generated_at": "2026-12-17T04:05:04Z"
+  },
+  "head": {
+    "project": "revcheck-param",
+    "ref": "snapshot",
+    "backend": {
+      "name": "lceda-cli",
+      "cli_version": "4.1.60.198f38ab",
+      "netlist_file": "revcheck-net.enet",
+      "bom_file": "revcheck-bom.csv",
+      "include_drc": true
+    },
+    "generated_at": "2026-12-17T04:05:21Z"
+  },
+  "rule_risk": "medium",
+  "overall_risk": "medium",
+  "counts": {
+    "facts": 1,
+    "high": 0,
+    "attention": 1,
+    "info": 0
+  },
+  "facts": [
+    {
+      "kind": "param_changed",
+      "severity_hint": "attention",
+      "subject": "R1",
+      "attribute": "Comment",
+      "before": "330R",
+      "after": "33R",
+      "summary": "R1 的 Comment 从「330R」变为「33R」",
+      "entities": [
+        "R1"
+      ],
+      "nets": [
+        "LED_A",
+        "VCC"
+      ],
+      "details": {},
+      "electrical": true,
+      "id": "E001"
+    }
+  ],
+  "ai": {
+    "status": "degraded",
+    "provider": "",
+    "model": "",
+    "model_requested": "",
+    "usage": {},
+    "rule_risk": "medium",
+    "ai_overall_risk": null,
+    "overall_risk": "medium",
+    "summary": "",
+    "findings": [],
+    "rejected": [],
+    "open_questions": [],
+    "regression_checks": [],
+    "warnings": [],
+    "error": "未配置大模型：REVCHECK_LLM_API_KEY 缺失。请参考 .env.example 创建 .env；或加 --offline 仅生成确定性审阅报告（不调用大模型）。"
+  },
+  "snapshots": {
+    "base": "base-snapshot.json",
+    "head": "head-snapshot.json"
+  }
+}

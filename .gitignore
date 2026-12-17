@@ -24,3 +24,6 @@ Thumbs.db
 .idea/
 .vscode/
 
+
+# local GitHub token for publishing (never commit)
+.github_token

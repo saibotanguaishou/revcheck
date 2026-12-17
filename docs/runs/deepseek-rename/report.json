@@ -1,0 +1,78 @@
+{
+  "tool": {
+    "name": "RevCheck",
+    "version": "0.1.0"
+  },
+  "created_at": "2026-12-17 12:51:59 +0800",
+  "mode": "deterministic",
+  "notes": "整理网络命名：将 LED_A 重命名为 LED_DRIVE，不改变任何连接",
+  "base": {
+    "project": "revcheck-demo",
+    "ref": "snapshot",
+    "backend": {
+      "name": "lceda-cli",
+      "cli_version": "4.1.60.198f38ab",
+      "netlist_file": "revcheck-net.enet",
+      "bom_file": "revcheck-bom.csv",
+      "include_drc": true
+    },
+    "generated_at": "2026-12-17T04:05:04Z"
+  },
+  "head": {
+    "project": "revcheck-rename",
+    "ref": "snapshot",
+    "backend": {
+      "name": "lceda-cli",
+      "cli_version": "4.1.60.198f38ab",
+      "netlist_file": "revcheck-net.enet",
+      "bom_file": "revcheck-bom.csv",
+      "include_drc": true
+    },
+    "generated_at": "2026-12-17T04:05:55Z"
+  },
+  "rule_risk": "none",
+  "overall_risk": "none",
+  "counts": {
+    "facts": 1,
+    "high": 0,
+    "attention": 0,
+    "info": 1
+  },
+  "facts": [
+    {
+      "kind": "net_renamed",
+      "severity_hint": "info",
+      "subject": "LED_A",
+      "attribute": "",
+      "before": "LED_A",
+      "after": "LED_DRIVE",
+      "summary": "网络仅重命名：LED_A → LED_DRIVE（引脚归属不变，无电气影响）",
+      "entities": [
+        "D1",
+        "R1"
+      ],
+      "nets": [
+        "LED_A",
+        "LED_DRIVE"
+      ],
+      "details": {
+        "from": "LED_A",
+        "to": "LED_DRIVE",
+        "stable_endpoints": [
+          "D1.1",
+          "R1.2"
+        ]
+      },
+      "electrical": false,
+      "id": "E001"
+    }
+  ],
+  "ai": {
+    "status": "skipped_info_only",
+    "overall_risk": "none"
+  },
+  "snapshots": {
+    "base": "base-snapshot.json",
+    "head": "head-snapshot.json"
+  }
+}
